@@ -7,7 +7,6 @@ interface VeyaCinemaSectionProps {
 
 const FLAGSHIP_VIDEO_SRC = '/src/assets/media/veya-south-africa-reel.mp4';
 const FLAGSHIP_POSTER_SRC = '/src/assets/media/veya-reel-poster.jpg';
-const VIDEO_LOGO_CUTOFF_SECONDS = 20.8;
 
 const VIDEO_CHAPTERS = [
   { label: 'Arrival', slug: 'knysna', time: 0.2 },
@@ -30,20 +29,6 @@ export function VeyaCinemaSection({ onSelectDestination }: VeyaCinemaSectionProp
 
     vid.muted = true;
     void vid.play().catch(() => {});
-
-    let rafId = 0;
-    const monitorLoop = () => {
-      if (vid.currentTime >= VIDEO_LOGO_CUTOFF_SECONDS) {
-        vid.currentTime = 0;
-        if (vid.paused) {
-          void vid.play().catch(() => {});
-        }
-      }
-      rafId = window.requestAnimationFrame(monitorLoop);
-    };
-
-    rafId = window.requestAnimationFrame(monitorLoop);
-    return () => window.cancelAnimationFrame(rafId);
   }, []);
 
   const handleSeekChapter = (time: number, slug: string) => {
@@ -99,12 +84,6 @@ export function VeyaCinemaSection({ onSelectDestination }: VeyaCinemaSectionProp
                 const vid = videoRef.current;
                 if (vid && vid.paused) {
                   void vid.play().catch(() => {});
-                }
-              }}
-              onTimeUpdate={() => {
-                const vid = videoRef.current;
-                if (vid && vid.currentTime >= VIDEO_LOGO_CUTOFF_SECONDS) {
-                  vid.currentTime = 0;
                 }
               }}
               className="h-full w-full object-cover"
