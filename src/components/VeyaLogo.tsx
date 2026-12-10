@@ -19,7 +19,7 @@ export function VeyaCrest({
   const content = (
     <span
       style={{ width: size }}
-      className="relative inline-block overflow-hidden rounded-xl border border-[#79aba1]/25 bg-[#0d221f] shadow-[0_12px_30px_-14px_rgba(13,34,31,0.85)]"
+      className="relative inline-block overflow-hidden rounded-xl border border-[#C4E057]/30 bg-[#0d221f] shadow-[0_12px_30px_-14px_rgba(10,27,3,0.9)]"
     >
       <img
         src={VEYA_LOGO_SRC}
@@ -55,7 +55,7 @@ export function VeyaLogo({ variant = 'header', className = '' }: VeyaLogoProps) 
         transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
         className={`relative flex flex-col items-center text-center ${className}`}
       >
-        <div className="relative z-10 w-[min(88vw,500px)] overflow-hidden rounded-2xl border border-[#79aba1]/25 bg-[#0d221f] shadow-[0_30px_80px_-20px_rgba(7,19,17,0.9)]">
+        <div className="relative z-10 w-[min(88vw,500px)] overflow-hidden rounded-2xl border border-[#C4E057]/30 bg-[#0d221f] shadow-[0_30px_80px_-20px_rgba(10,27,3,0.95)]">
           <img
             src={VEYA_LOGO_SRC}
             alt="Veya Escapes — Explore, Experience, Escape"
@@ -70,7 +70,7 @@ export function VeyaLogo({ variant = 'header', className = '' }: VeyaLogoProps) 
   if (variant === 'outro') {
     return (
       <div
-        className={`relative flex h-full w-full flex-col items-center justify-end overflow-hidden bg-[#1e302c] ${className}`}
+        className={`relative flex h-full w-full flex-col items-center justify-end overflow-hidden bg-[#0A1B03] ${className}`}
       >
         <img
           src={VEYA_LOGO_SRC}
@@ -80,9 +80,9 @@ export function VeyaLogo({ variant = 'header', className = '' }: VeyaLogoProps) 
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1e302c]/90 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0A1B03]/90 to-transparent"
         />
-        <p className="relative z-10 pb-3 font-mono-tabular text-[11px] font-medium tracking-[0.18em] text-[#e2e6cf]/90 sm:pb-4 sm:text-xs">
+        <p className="relative z-10 pb-3 font-mono-tabular text-[11px] font-medium tracking-[0.18em] text-[#E1FAD6] sm:pb-4 sm:text-xs">
           SOUTH AFRICA · 9 PROVINCES · RETURN TRANSPORT FROM JOHANNESBURG
         </p>
       </div>
@@ -92,7 +92,7 @@ export function VeyaLogo({ variant = 'header', className = '' }: VeyaLogoProps) 
   if (variant === 'footer') {
     return (
       <span
-        className={`group relative inline-block w-[240px] overflow-hidden rounded-xl border border-[#79aba1]/25 bg-[#0d221f] shadow-[0_14px_34px_-14px_rgba(7,19,17,0.85)] transition-transform duration-300 ease-out hover:scale-[1.02] sm:w-[268px] ${className}`}
+        className={`group relative inline-block w-[240px] overflow-hidden rounded-xl border border-[#C4E057]/30 bg-[#0d221f] shadow-[0_14px_34px_-14px_rgba(10,27,3,0.9)] transition-transform duration-300 ease-out hover:scale-[1.02] sm:w-[268px] ${className}`}
       >
         <img
           src={VEYA_LOGO_SRC}
@@ -107,7 +107,7 @@ export function VeyaLogo({ variant = 'header', className = '' }: VeyaLogoProps) 
   // Header variant
   return (
     <span
-      className={`group relative inline-flex h-[48px] items-center overflow-hidden rounded-lg border border-[#79aba1]/25 bg-[#0d221f] shadow-[0_6px_18px_-8px_rgba(7,19,17,0.8)] transition-all duration-300 ease-out hover:border-[#79aba1]/50 sm:h-[52px] shrink-0 ${className}`}
+      className={`group relative inline-flex h-[48px] items-center overflow-hidden rounded-lg border border-[#C4E057]/30 bg-[#0d221f] shadow-[0_6px_18px_-8px_rgba(10,27,3,0.85)] transition-all duration-300 ease-out hover:border-[#C4E057]/60 sm:h-[52px] shrink-0 ${className}`}
     >
       <img
         src={VEYA_LOGO_SRC}

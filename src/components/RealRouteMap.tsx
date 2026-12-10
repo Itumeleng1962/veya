@@ -100,15 +100,15 @@ function createHubIcon(): L.DivIcon {
     iconSize: [44, 24],
     iconAnchor: [22, 12],
     popupAnchor: [0, -14],
-    html: `<div style="display:flex;align-items:center;justify-content:center;width:44px;height:24px;border-radius:6px;background:#e2e6cf;border:2px solid #283e39;color:#283e39;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,0.35);">JHB</div>`,
+    html: `<div style="display:flex;align-items:center;justify-content:center;width:44px;height:24px;border-radius:6px;background:#E1FAD6;border:2px solid #0A1B03;color:#0A1B03;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,0.35);">JHB</div>`,
   });
 }
 
 function createDestinationIcon(isSelected: boolean): L.DivIcon {
   const size = isSelected ? 28 : 20;
-  const fill = isSelected ? '#79aba1' : '#283e39';
-  const stroke = isSelected ? '#283e39' : '#e2e6cf';
-  const inner = isSelected ? '#182824' : '#e2e6cf';
+  const fill = isSelected ? '#C4E057' : '#0A1B03';
+  const stroke = isSelected ? '#0A1B03' : '#E1FAD6';
+  const inner = isSelected ? '#0A1B03' : '#E1FAD6';
   return L.divIcon({
     className: '',
     iconSize: [size, size],
@@ -123,7 +123,7 @@ function buildPopupElement(
   onOpenDestinationPage?: (slug: string) => void,
 ): HTMLElement {
   const container = document.createElement('div');
-  container.style.color = '#283e39';
+  container.style.color = '#0A1B03';
   container.style.minWidth = '180px';
   container.style.fontFamily = "'Manrope', system-ui, sans-serif";
 
@@ -133,7 +133,7 @@ function buildPopupElement(
   meta.style.fontSize = '10px';
   meta.style.fontWeight = '600';
   meta.style.letterSpacing = '0.06em';
-  meta.style.color = '#55696c';
+  meta.style.color = '#3F5535';
   meta.style.fontFamily = "'JetBrains Mono', monospace";
   container.appendChild(meta);
 
@@ -142,7 +142,7 @@ function buildPopupElement(
   title.style.margin = '4px 0 0 0';
   title.style.fontSize = '14px';
   title.style.fontWeight = '700';
-  title.style.color = '#283e39';
+  title.style.color = '#0A1B03';
   container.appendChild(title);
 
   const price = document.createElement('p');
@@ -150,7 +150,7 @@ function buildPopupElement(
   price.style.margin = '4px 0 0 0';
   price.style.fontSize = '12px';
   price.style.fontWeight = '600';
-  price.style.color = '#283e39';
+  price.style.color = '#0A1B03';
   price.style.fontFamily = "'JetBrains Mono', monospace";
   container.appendChild(price);
 
@@ -165,9 +165,9 @@ function buildPopupElement(
     btn.style.cursor = 'pointer';
     btn.style.fontSize = '12px';
     btn.style.fontWeight = '700';
-    btn.style.color = '#283e39';
+    btn.style.color = '#0A1B03';
     btn.style.textDecoration = 'underline';
-    btn.style.textDecorationColor = '#79aba1';
+    btn.style.textDecorationColor = '#C4E057';
     btn.style.textDecorationThickness = '2px';
     btn.style.textUnderlineOffset = '3px';
     btn.addEventListener('click', (e) => {
@@ -194,14 +194,14 @@ function RouteTelemetryHeader({
   isEstimated?: boolean;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#83969e]/25 bg-[#1e302c] px-5 py-4 text-[#e2e6cf]">
+    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E1FAD6]/15 bg-[#0A1B03] px-5 py-4 text-[#E1FAD6]">
       <div className="flex items-center gap-3">
-        <Navigation className="h-4 w-4 text-[#79aba1]" aria-hidden="true" />
+        <Navigation className="h-4 w-4 text-[#C4E057]" aria-hidden="true" />
         <div>
-          <p className="text-xs font-semibold text-[#f3f5ea]">
+          <p className="text-xs font-semibold text-white">
             Johannesburg → {selectedDestination.place}
           </p>
-          <p className="font-mono-tabular text-[11px] text-[#83969e]">
+          <p className="font-mono-tabular text-[11px] text-[#B6CEA9]">
             {selectedDestination.coordinates} · {selectedDestination.province}
           </p>
         </div>
@@ -209,27 +209,27 @@ function RouteTelemetryHeader({
 
       <div className="flex flex-wrap items-center gap-5 font-mono-tabular text-xs">
         {loading ? (
-          <span className="inline-flex items-center gap-1.5 text-[#79aba1]">
+          <span className="inline-flex items-center gap-1.5 text-[#C4E057]">
             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
             <span>Computing route...</span>
           </span>
         ) : error && !metrics ? (
-          <span className="text-[#e2e6cf]/75">{error}</span>
+          <span className="text-[#E1FAD6]/80">{error}</span>
         ) : metrics ? (
           <>
             <div>
-              <span className="text-[#83969e]">
+              <span className="text-[#B6CEA9]">
                 {isEstimated ? 'EST. ROAD DISTANCE ' : 'ROAD DISTANCE '}
               </span>
-              <span className="font-semibold text-[#79aba1]">
+              <span className="font-semibold text-[#C4E057]">
                 {formatDistance(metrics.distanceMeters)}
               </span>
             </div>
             <div>
-              <span className="text-[#83969e]">
+              <span className="text-[#B6CEA9]">
                 {isEstimated ? 'EST. DRIVE TIME ' : 'DRIVE TIME '}
               </span>
-              <span className="font-semibold text-[#f3f5ea]">
+              <span className="font-semibold text-white">
                 {formatDuration(metrics.durationMillis)}
               </span>
             </div>
@@ -298,7 +298,7 @@ function FreeLeafletRouteMap({
       zIndexOffset: 300,
     })
       .bindPopup(
-        '<div style="color:#283e39;font-family:Manrope,sans-serif;font-size:12px;"><strong>Johannesburg Departure Hub</strong><br/>Free return transfer origin</div>',
+        '<div style="color:#0A1B03;font-family:Manrope,sans-serif;font-size:12px;"><strong>Johannesburg Departure Hub</strong><br/>Free return transfer origin</div>',
         { autoPan: false },
       )
       .addTo(map);
@@ -371,14 +371,14 @@ function FreeLeafletRouteMap({
     ) => {
       routeLayer.clearLayers();
       const polyline = L.polyline(coordinates, {
-        color: '#283e39',
+        color: '#0A1B03',
         weight: isDashed ? 4 : 7,
-        opacity: isDashed ? 0.55 : 0.35,
+        opacity: isDashed ? 0.55 : 0.45,
         dashArray: isDashed ? '8 8' : undefined,
       }).addTo(routeLayer);
 
       L.polyline(coordinates, {
-        color: '#79aba1',
+        color: '#C4E057',
         weight: isDashed ? 3 : 4.5,
         opacity: 0.95,
         dashArray: isDashed ? '8 8' : undefined,
@@ -472,7 +472,7 @@ function FreeLeafletRouteMap({
   }, [selectedDestination, retryNonce]);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#83969e]/30 bg-[#314b45] shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-[#E1FAD6]/20 bg-[#13260B] shadow-sm">
       <RouteTelemetryHeader
         selectedDestination={selectedDestination}
         loading={routeStatus.loading}
@@ -482,16 +482,16 @@ function FreeLeafletRouteMap({
       />
 
       <div className={`relative z-0 w-full ${heightClass}`}>
-        <div ref={mapContainerRef} className="h-full w-full bg-[#1e302c]" />
+        <div ref={mapContainerRef} className="h-full w-full bg-[#0A1B03]" />
       </div>
 
       {routeStatus.error && (
-        <div className="flex items-center justify-between border-t border-[#83969e]/25 bg-[#1e302c] px-5 py-3 text-xs text-[#e2e6cf]/80">
+        <div className="flex items-center justify-between border-t border-[#E1FAD6]/15 bg-[#0A1B03] px-5 py-3 text-xs text-[#E1FAD6]/85">
           <span>{routeStatus.error}</span>
           <button
             type="button"
             onClick={() => setRetryNonce((n) => n + 1)}
-            className="inline-flex items-center gap-1.5 font-semibold text-[#79aba1] hover:underline"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#C4E057] hover:underline"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Reload</span>
@@ -597,7 +597,7 @@ function RoutePolylineController({
         const newPolylines = primaryRoute.createPolylines();
         newPolylines.forEach((polyline: google.maps.Polyline) => {
           polyline.setOptions({
-            strokeColor: '#79aba1',
+            strokeColor: '#C4E057',
             strokeWeight: 5,
             strokeOpacity: 0.95,
           });
@@ -726,7 +726,7 @@ function GoogleRouteMap({
     markersToRender.find((d) => d.slug === activeMarkerSlug) ?? null;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#83969e]/30 bg-[#314b45] shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-[#E1FAD6]/20 bg-[#13260B] shadow-sm">
       <RouteTelemetryHeader
         selectedDestination={selectedDestination}
         loading={routeStatus.loading}
@@ -736,8 +736,8 @@ function GoogleRouteMap({
 
       <div className={`relative w-full ${heightClass}`}>
         {!isLoaded && (
-          <div className="skeleton-shimmer absolute inset-0 z-10 flex items-center justify-center bg-[#1e302c]">
-            <span className="font-mono-tabular text-xs text-[#e2e6cf]/75">
+          <div className="skeleton-shimmer absolute inset-0 z-10 flex items-center justify-center bg-[#0A1B03]">
+            <span className="font-mono-tabular text-xs text-[#E1FAD6]/80">
               Loading map...
             </span>
           </div>
@@ -758,9 +758,9 @@ function GoogleRouteMap({
             title="Johannesburg Departure Hub"
           >
             <Pin
-              background="#e2e6cf"
-              borderColor="#283e39"
-              glyphColor="#283e39"
+              background="#E1FAD6"
+              borderColor="#0A1B03"
+              glyphColor="#0A1B03"
               glyphText="JHB"
             />
           </AdvancedMarker>
@@ -780,9 +780,9 @@ function GoogleRouteMap({
                 }}
               >
                 <Pin
-                  background={isSelected ? '#79aba1' : '#283e39'}
-                  borderColor={isSelected ? '#283e39' : '#e2e6cf'}
-                  glyphColor={isSelected ? '#182824' : '#e2e6cf'}
+                  background={isSelected ? '#C4E057' : '#0A1B03'}
+                  borderColor={isSelected ? '#0A1B03' : '#E1FAD6'}
+                  glyphColor={isSelected ? '#0A1B03' : '#E1FAD6'}
                   scale={isSelected ? 1.25 : 0.95}
                 />
               </AdvancedMarker>
@@ -795,21 +795,21 @@ function GoogleRouteMap({
               onCloseClick={() => setActiveMarkerSlug(null)}
               maxWidth={260}
             >
-              <div className="p-1 text-[#283e39]">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#55696c]">
+              <div className="p-1 text-[#0A1B03]">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#3F5535]">
                   {activeInfoDest.province} · {activeInfoDest.nights} nights
                 </p>
-                <p className="mt-1 font-display text-sm font-bold text-[#283e39]">
+                <p className="mt-1 font-display text-sm font-bold text-[#0A1B03]">
                   {activeInfoDest.name}
                 </p>
-                <p className="mt-1 font-mono text-xs font-semibold text-[#283e39]">
+                <p className="mt-1 font-mono text-xs font-semibold text-[#0A1B03]">
                   From {formatRands(activeInfoDest.price)} pp
                 </p>
                 {onOpenDestinationPage && (
                   <button
                     type="button"
                     onClick={() => onOpenDestinationPage(activeInfoDest.slug)}
-                    className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#283e39] underline decoration-[#79aba1] decoration-2 underline-offset-2"
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#0A1B03] underline decoration-[#C4E057] decoration-2 underline-offset-2"
                   >
                     <span>Open Getaway Page</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -833,12 +833,12 @@ function GoogleRouteMap({
       </div>
 
       {routeStatus.error && (
-        <div className="flex items-center justify-between border-t border-[#83969e]/25 bg-[#1e302c] px-5 py-3 text-xs text-[#e2e6cf]/80">
+        <div className="flex items-center justify-between border-t border-[#E1FAD6]/15 bg-[#0A1B03] px-5 py-3 text-xs text-[#E1FAD6]/85">
           <span>Route polyline could not be computed for this view.</span>
           <button
             type="button"
             onClick={() => setRetryNonce((n) => n + 1)}
-            className="inline-flex items-center gap-1.5 font-semibold text-[#79aba1] hover:underline"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#C4E057] hover:underline"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Reload</span>

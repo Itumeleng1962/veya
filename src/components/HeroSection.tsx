@@ -148,7 +148,7 @@ export function HeroSection({
     <section
       id="showcase"
       ref={stageRef}
-      className="relative flex min-h-[calc(100vh-6.75rem)] flex-col justify-between overflow-visible bg-[#162925]"
+      className="relative flex min-h-[calc(100vh-6.75rem)] flex-col justify-between overflow-visible bg-[#0A1B03]"
     >
       {/* Full-Bleed Crossfading Photographic Backdrop */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -178,11 +178,11 @@ export function HeroSection({
 
         {/* Light Edge Scrims for Text Contrast — keeps photography crisp and clear */}
         <div
-          className="absolute inset-0 bg-gradient-to-b from-[#0d221f]/50 via-transparent to-[#162925]/70"
+          className="absolute inset-0 bg-gradient-to-b from-[#0A1B03]/50 via-transparent to-[#0A1B03]/75"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#0d221f]/55 via-[#0d221f]/20 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-[#0A1B03]/60 via-[#0A1B03]/20 to-transparent"
           aria-hidden="true"
         />
       </div>
@@ -193,10 +193,10 @@ export function HeroSection({
           initial={{ opacity: 0, y: 12 }}
           animate={ready ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-wrap items-center justify-between gap-4 border-b border-[#83969e]/30 pb-4 text-xs text-[#e2e6cf]/85"
+          className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E1FAD6]/25 pb-4 text-xs text-[#E1FAD6]"
         >
           <span>Departing Johannesburg · All 9 South African Provinces</span>
-          <span className="font-mono-tabular text-[#79aba1]">
+          <span className="font-mono-tabular text-[#C4E057]">
             {current.coordinates} · {current.distanceLabel}
           </span>
         </motion.div>
@@ -210,7 +210,7 @@ export function HeroSection({
               initial={{ y: '100%', opacity: 0 }}
               animate={ready ? { y: 0, opacity: 1 } : {}}
               transition={{ duration: 0.72, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-[clamp(2.35rem,5.4vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-[#f3f5ea] drop-shadow-[0_2px_14px_rgba(7,19,17,0.7)]"
+              className="font-display text-[clamp(2.35rem,5.4vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-white drop-shadow-[0_2px_14px_rgba(10,27,3,0.75)]"
             >
               Accommodations in {headingPlace}
             </motion.h1>
@@ -220,7 +220,7 @@ export function HeroSection({
             initial={{ opacity: 0, y: 14 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-4 max-w-2xl text-base leading-relaxed text-[#f3f5ea] drop-shadow-[0_1px_10px_rgba(7,19,17,0.75)] sm:text-xl"
+            className="mt-4 max-w-2xl text-base leading-relaxed text-[#E1FAD6] drop-shadow-[0_1px_10px_rgba(10,27,3,0.8)] sm:text-xl"
           >
             Find the accommodations that appeal to you the most
           </motion.p>
@@ -233,20 +233,20 @@ export function HeroSection({
           initial={{ opacity: 0, y: 16 }}
           animate={ready ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mt-8 rounded-2xl border border-[#79aba1]/60 bg-[#152925] p-1.5 shadow-[0_24px_60px_-15px_rgba(7,19,17,0.75)]"
+          className="relative mt-8 rounded-2xl border border-[#E1FAD6]/60 bg-white p-2 shadow-[0_24px_60px_-15px_rgba(10,27,3,0.7)]"
         >
-          <div className="grid grid-cols-1 gap-1 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-2 lg:grid-cols-12">
             {/* Field 1: Destination */}
             <div className="relative lg:col-span-4">
-              <div className="flex h-full min-h-[62px] items-center gap-3 rounded-xl bg-[#f5f7ee]/95 px-4 py-2.5 text-[#253b36] transition-colors focus-within:bg-[#fafbf6]">
+              <div className="flex h-full min-h-[62px] items-center gap-3 rounded-xl border border-[#0A1B03]/12 bg-[#F6FBF3] px-4 py-2.5 text-[#0A1B03] transition-colors focus-within:border-[#0A1B03]/35 focus-within:bg-white">
                 <MapPin
-                  className="h-5 w-5 shrink-0 text-[#283e39]"
+                  className="h-5 w-5 shrink-0 text-[#0A1B03]"
                   aria-hidden="true"
                 />
                 <div className="min-w-0 flex-1">
                   <label
                     htmlFor="hero-destination-input"
-                    className="block text-[11px] font-semibold text-[#55696c]"
+                    className="block text-[11px] font-semibold text-[#556D4A]"
                   >
                     Destination
                   </label>
@@ -260,7 +260,7 @@ export function HeroSection({
                       setOpenPanel('place');
                     }}
                     placeholder="Where are you going? (e.g. Cape Town, Knysna, Drakensberg)"
-                    className="w-full bg-transparent text-sm font-semibold text-[#283e39] placeholder:text-[#83969e] focus:outline-none"
+                    className="w-full bg-transparent text-sm font-semibold text-[#0A1B03] placeholder:text-[#556D4A]/70 focus:outline-none"
                   />
                 </div>
                 {query && (
@@ -271,7 +271,7 @@ export function HeroSection({
                       setQuery('');
                       setOpenPanel('place');
                     }}
-                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#55696c] transition-colors hover:bg-[#e2e6cf] hover:text-[#283e39]"
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#556D4A] transition-colors hover:bg-[#E1FAD6] hover:text-[#0A1B03]"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -285,9 +285,9 @@ export function HeroSection({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
                     transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute left-0 right-0 top-[calc(100%+8px)] z-40 max-h-72 overflow-y-auto rounded-xl border border-[#83969e]/45 bg-[#f4f6ec] p-2 text-[#283e39] shadow-2xl"
+                    className="absolute left-0 right-0 top-[calc(100%+8px)] z-40 max-h-72 overflow-y-auto rounded-xl border border-[#0A1B03]/15 bg-white p-2 text-[#0A1B03] shadow-2xl"
                   >
-                    <p className="px-3 py-1.5 font-mono-tabular text-[11px] font-medium text-[#55696c]">
+                    <p className="px-3 py-1.5 font-mono-tabular text-[11px] font-medium text-[#556D4A]">
                       Popular South African stays
                     </p>
                     {(matchingSuggestions.length > 0
@@ -305,23 +305,23 @@ export function HeroSection({
                           if (slideIdx >= 0) setActiveIndex(slideIdx);
                           setOpenPanel(null);
                         }}
-                        className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-[#e2e6cf]"
+                        className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-[#E1FAD6]/60"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <MapPin
-                            className="h-4 w-4 shrink-0 text-[#79aba1]"
+                            className="h-4 w-4 shrink-0 text-[#0A1B03]"
                             aria-hidden="true"
                           />
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-[#283e39]">
+                            <p className="truncate text-sm font-semibold text-[#0A1B03]">
                               {dest.place}
                             </p>
-                            <p className="truncate text-xs text-[#55696c]">
+                            <p className="truncate text-xs text-[#556D4A]">
                               {dest.province} · {dest.nights} nights
                             </p>
                           </div>
                         </div>
-                        <span className="ml-3 shrink-0 font-mono-tabular text-xs font-semibold text-[#283e39]">
+                        <span className="ml-3 shrink-0 font-mono-tabular text-xs font-semibold text-[#0A1B03]">
                           {formatRands(dest.price)}
                         </span>
                       </button>
@@ -339,19 +339,19 @@ export function HeroSection({
                 onClick={() =>
                   setOpenPanel((prev) => (prev === 'dates' ? null : 'dates'))
                 }
-                className="flex h-full min-h-[62px] w-full items-center gap-3 rounded-xl bg-[#f5f7ee]/95 px-4 py-2.5 text-left text-[#253b36] transition-colors hover:bg-[#fafbf6] focus-visible:outline-2 focus-visible:outline-[#283e39]"
+                className="flex h-full min-h-[62px] w-full items-center gap-3 rounded-xl border border-[#0A1B03]/12 bg-[#F6FBF3] px-4 py-2.5 text-left text-[#0A1B03] transition-colors hover:bg-[#E1FAD6]/45 focus-visible:outline-2 focus-visible:outline-[#0A1B03]"
               >
                 <Calendar
-                  className="h-5 w-5 shrink-0 text-[#283e39]"
+                  className="h-5 w-5 shrink-0 text-[#0A1B03]"
                   aria-hidden="true"
                 />
                 <div className="min-w-0 flex-1">
-                  <span className="block text-[11px] font-semibold text-[#55696c]">
+                  <span className="block text-[11px] font-semibold text-[#556D4A]">
                     Select dates
                   </span>
-                  <span className="mt-0.5 block truncate text-sm font-semibold text-[#283e39]">
+                  <span className="mt-0.5 block truncate text-sm font-semibold text-[#0A1B03]">
                     {checkIn ? formatShortDate(checkIn) : 'Check-in date'}{' '}
-                    <span className="text-[#83969e]">—</span>{' '}
+                    <span className="text-[#556D4A]">—</span>{' '}
                     {checkOut ? formatShortDate(checkOut) : 'Check-out date'}
                   </span>
                 </div>
@@ -364,16 +364,16 @@ export function HeroSection({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
                     transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute left-0 right-0 top-[calc(100%+8px)] z-40 rounded-xl border border-[#83969e]/45 bg-[#f4f6ec] p-4 text-[#283e39] shadow-2xl sm:min-w-[340px]"
+                    className="absolute left-0 right-0 top-[calc(100%+8px)] z-40 rounded-xl border border-[#0A1B03]/15 bg-white p-4 text-[#0A1B03] shadow-2xl sm:min-w-[340px]"
                   >
-                    <p className="text-xs font-semibold text-[#283e39]">
+                    <p className="text-xs font-semibold text-[#0A1B03]">
                       Select your stay dates
                     </p>
                     <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div>
                         <label
                           htmlFor="hero-checkin"
-                          className="block text-[11px] font-semibold text-[#55696c]"
+                          className="block text-[11px] font-semibold text-[#556D4A]"
                         >
                           Check-in date
                         </label>
@@ -389,13 +389,13 @@ export function HeroSection({
                               setCheckOut(addDaysIso(nextIn, 3));
                             }
                           }}
-                          className="mt-1 h-10 w-full rounded-lg border border-[#83969e]/50 bg-white px-2.5 text-xs font-medium text-[#283e39] focus:border-[#283e39] focus:outline-none"
+                          className="mt-1 h-10 w-full rounded-lg border border-[#0A1B03]/20 bg-[#F6FBF3] px-2.5 text-xs font-medium text-[#0A1B03] focus:border-[#0A1B03] focus:outline-none"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="hero-checkout"
-                          className="block text-[11px] font-semibold text-[#55696c]"
+                          className="block text-[11px] font-semibold text-[#556D4A]"
                         >
                           Check-out date
                         </label>
@@ -405,7 +405,7 @@ export function HeroSection({
                           min={minCheckOutIso}
                           value={checkOut}
                           onChange={(e) => setCheckOut(e.target.value)}
-                          className="mt-1 h-10 w-full rounded-lg border border-[#83969e]/50 bg-white px-2.5 text-xs font-medium text-[#283e39] focus:border-[#283e39] focus:outline-none"
+                          className="mt-1 h-10 w-full rounded-lg border border-[#0A1B03]/20 bg-[#F6FBF3] px-2.5 text-xs font-medium text-[#0A1B03] focus:border-[#0A1B03] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -416,28 +416,28 @@ export function HeroSection({
                           key={nights}
                           type="button"
                           onClick={() => handleQuickNights(nights)}
-                          className="min-h-8 rounded-lg border border-[#83969e]/45 bg-white px-2.5 py-1 text-xs font-semibold text-[#283e39] transition-colors hover:border-[#79aba1] hover:bg-[#e2e6cf]"
+                          className="min-h-8 rounded-lg border border-[#0A1B03]/20 bg-white px-2.5 py-1 text-xs font-semibold text-[#0A1B03] transition-colors hover:border-[#0A1B03] hover:bg-[#E1FAD6]"
                         >
                           {nights} nights
                         </button>
                       ))}
                     </div>
 
-                    <div className="mt-4 flex items-center justify-between border-t border-[#83969e]/30 pt-3">
+                    <div className="mt-4 flex items-center justify-between border-t border-[#0A1B03]/15 pt-3">
                       <button
                         type="button"
                         onClick={() => {
                           setCheckIn('');
                           setCheckOut('');
                         }}
-                        className="text-xs font-semibold text-[#55696c] hover:text-[#283e39]"
+                        className="text-xs font-semibold text-[#556D4A] hover:text-[#0A1B03]"
                       >
                         Clear dates
                       </button>
                       <button
                         type="button"
                         onClick={() => setOpenPanel(null)}
-                        className="min-h-9 rounded-lg bg-[#283e39] px-4 py-1.5 text-xs font-bold text-[#e2e6cf] transition-colors hover:bg-[#1e302c]"
+                        className="min-h-9 rounded-lg bg-[#0A1B03] px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#1A3110]"
                       >
                         Done
                       </button>
@@ -455,24 +455,24 @@ export function HeroSection({
                 onClick={() =>
                   setOpenPanel((prev) => (prev === 'occupancy' ? null : 'occupancy'))
                 }
-                className="flex h-full min-h-[62px] w-full items-center justify-between gap-2 rounded-xl bg-[#f5f7ee]/95 px-4 py-2.5 text-left text-[#253b36] transition-colors hover:bg-[#fafbf6] focus-visible:outline-2 focus-visible:outline-[#283e39]"
+                className="flex h-full min-h-[62px] w-full items-center justify-between gap-2 rounded-xl border border-[#0A1B03]/12 bg-[#F6FBF3] px-4 py-2.5 text-left text-[#0A1B03] transition-colors hover:bg-[#E1FAD6]/45 focus-visible:outline-2 focus-visible:outline-[#0A1B03]"
               >
                 <div className="flex min-w-0 items-center gap-3">
                   <Users
-                    className="h-5 w-5 shrink-0 text-[#283e39]"
+                    className="h-5 w-5 shrink-0 text-[#0A1B03]"
                     aria-hidden="true"
                   />
                   <div className="min-w-0">
-                    <span className="block text-[11px] font-semibold text-[#55696c]">
+                    <span className="block text-[11px] font-semibold text-[#556D4A]">
                       Select occupancy
                     </span>
-                    <span className="mt-0.5 block truncate text-sm font-semibold text-[#283e39]">
+                    <span className="mt-0.5 block truncate text-sm font-semibold text-[#0A1B03]">
                       {occupancyLabel}
                     </span>
                   </div>
                 </div>
                 <ChevronDown
-                  className={`h-4 w-4 shrink-0 text-[#55696c] transition-transform duration-150 ${
+                  className={`h-4 w-4 shrink-0 text-[#556D4A] transition-transform duration-150 ${
                     openPanel === 'occupancy' ? 'rotate-180' : ''
                   }`}
                   aria-hidden="true"
@@ -486,20 +486,20 @@ export function HeroSection({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
                     transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute left-0 right-0 top-[calc(100%+8px)] z-40 rounded-xl border border-[#83969e]/45 bg-[#f4f6ec] p-4 text-[#283e39] shadow-2xl sm:min-w-[300px]"
+                    className="absolute left-0 right-0 top-[calc(100%+8px)] z-40 rounded-xl border border-[#0A1B03]/15 bg-white p-4 text-[#0A1B03] shadow-2xl sm:min-w-[300px]"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="text-sm font-semibold text-[#283e39]">Adults</p>
-                          <p className="text-xs text-[#55696c]">Ages 13 or above</p>
+                          <p className="text-sm font-semibold text-[#0A1B03]">Adults</p>
+                          <p className="text-xs text-[#556D4A]">Ages 13 or above</p>
                         </div>
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
                             aria-label="Decrease adults"
                             onClick={() => setAdults((v) => Math.max(1, v - 1))}
-                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#83969e]/50 bg-white text-[#283e39] hover:border-[#283e39]"
+                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#0A1B03]/20 bg-white text-[#0A1B03] hover:bg-[#E1FAD6]"
                           >
                             <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -510,7 +510,7 @@ export function HeroSection({
                             type="button"
                             aria-label="Increase adults"
                             onClick={() => setAdults((v) => Math.min(20, v + 1))}
-                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#83969e]/50 bg-white text-[#283e39] hover:border-[#283e39]"
+                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#0A1B03]/20 bg-white text-[#0A1B03] hover:bg-[#E1FAD6]"
                           >
                             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -519,15 +519,15 @@ export function HeroSection({
 
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="text-sm font-semibold text-[#283e39]">Children</p>
-                          <p className="text-xs text-[#55696c]">Ages 0–12</p>
+                          <p className="text-sm font-semibold text-[#0A1B03]">Children</p>
+                          <p className="text-xs text-[#556D4A]">Ages 0–12</p>
                         </div>
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
                             aria-label="Decrease children"
                             onClick={() => setChildren((v) => Math.max(0, v - 1))}
-                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#83969e]/50 bg-white text-[#283e39] hover:border-[#283e39]"
+                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#0A1B03]/20 bg-white text-[#0A1B03] hover:bg-[#E1FAD6]"
                           >
                             <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -538,7 +538,7 @@ export function HeroSection({
                             type="button"
                             aria-label="Increase children"
                             onClick={() => setChildren((v) => Math.min(10, v + 1))}
-                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#83969e]/50 bg-white text-[#283e39] hover:border-[#283e39]"
+                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#0A1B03]/20 bg-white text-[#0A1B03] hover:bg-[#E1FAD6]"
                           >
                             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -547,15 +547,15 @@ export function HeroSection({
 
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="text-sm font-semibold text-[#283e39]">Rooms</p>
-                          <p className="text-xs text-[#55696c]">Suites or lodge rooms</p>
+                          <p className="text-sm font-semibold text-[#0A1B03]">Rooms</p>
+                          <p className="text-xs text-[#556D4A]">Suites or lodge rooms</p>
                         </div>
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
                             aria-label="Decrease rooms"
                             onClick={() => setRooms((v) => Math.max(1, v - 1))}
-                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#83969e]/50 bg-white text-[#283e39] hover:border-[#283e39]"
+                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#0A1B03]/20 bg-white text-[#0A1B03] hover:bg-[#E1FAD6]"
                           >
                             <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -566,7 +566,7 @@ export function HeroSection({
                             type="button"
                             aria-label="Increase rooms"
                             onClick={() => setRooms((v) => Math.min(10, v + 1))}
-                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#83969e]/50 bg-white text-[#283e39] hover:border-[#283e39]"
+                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#0A1B03]/20 bg-white text-[#0A1B03] hover:bg-[#E1FAD6]"
                           >
                             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -574,11 +574,11 @@ export function HeroSection({
                       </div>
                     </div>
 
-                    <div className="mt-4 border-t border-[#83969e]/30 pt-3">
+                    <div className="mt-4 border-t border-[#0A1B03]/15 pt-3">
                       <button
                         type="button"
                         onClick={() => setOpenPanel(null)}
-                        className="min-h-10 w-full rounded-lg bg-[#283e39] px-4 py-2 text-xs font-bold text-[#e2e6cf] transition-colors hover:bg-[#1e302c]"
+                        className="min-h-10 w-full rounded-lg bg-[#0A1B03] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#1A3110]"
                       >
                         Done
                       </button>
@@ -592,9 +592,9 @@ export function HeroSection({
             <div className="lg:col-span-2">
               <button
                 type="submit"
-                className="flex h-full min-h-[62px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-[#2b443e] to-[#192d29] px-5 py-3 text-sm font-bold text-[#e2e6cf] whitespace-nowrap transition-all hover:from-[#325049] hover:to-[#203833] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79aba1]"
+                className="flex h-full min-h-[62px] w-full items-center justify-center gap-2 rounded-xl bg-[#0A1B03] px-5 py-3 text-sm font-bold text-white whitespace-nowrap transition-colors hover:bg-[#1A3110] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C4E057]"
               >
-                <Search className="h-4 w-4 text-[#79aba1]" aria-hidden="true" />
+                <Search className="h-4 w-4 text-[#C4E057]" aria-hidden="true" />
                 <span>Search</span>
               </button>
             </div>
@@ -611,7 +611,7 @@ export function HeroSection({
           <button
             type="button"
             onClick={onExploreAtlas}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#79aba1] px-5 py-2.5 text-sm font-bold text-[#182824] whitespace-nowrap transition-colors hover:bg-[#8ec0b6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79aba1]"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#C4E057] px-5 py-2.5 text-sm font-bold text-[#0A1B03] whitespace-nowrap transition-colors hover:bg-[#D2EB70] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C4E057]"
           >
             <span>Explore All 9 Provinces</span>
             <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -620,12 +620,12 @@ export function HeroSection({
           <button
             type="button"
             onClick={() => onSelectDestination(current)}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#83969e]/50 bg-[#182c28] px-5 py-2.5 text-sm font-semibold text-[#e2e6cf] whitespace-nowrap transition-colors hover:border-[#79aba1] hover:bg-[#253b36]"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#E1FAD6]/40 bg-[#0A1B03] px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:border-[#C4E057] hover:bg-[#13260B]"
           >
             <span>
               Inspect {current.place} · {formatRands(current.price)}
             </span>
-            <ArrowUpRight className="h-4 w-4 text-[#79aba1]" aria-hidden="true" />
+            <ArrowUpRight className="h-4 w-4 text-[#C4E057]" aria-hidden="true" />
           </button>
         </motion.div>
       </div>
@@ -635,7 +635,7 @@ export function HeroSection({
         <div
           role="tablist"
           aria-label="Hero destination showcase"
-          className="grid grid-cols-2 gap-3 border-t border-[#83969e]/30 pt-5 sm:grid-cols-3 lg:grid-cols-6"
+          className="grid grid-cols-2 gap-3 border-t border-[#E1FAD6]/25 pt-5 sm:grid-cols-3 lg:grid-cols-6"
         >
           {HERO_SLIDES.map((slide, idx) => {
             const isActive = idx === activeIndex;
@@ -646,26 +646,26 @@ export function HeroSection({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveIndex(idx)}
-                className="group relative flex flex-col items-start text-left focus-visible:outline-2 focus-visible:outline-[#79aba1]"
+                className="group relative flex flex-col items-start text-left focus-visible:outline-2 focus-visible:outline-[#C4E057]"
               >
-                <div className="mb-2.5 h-[2px] w-full overflow-hidden bg-[#83969e]/30">
+                <div className="mb-2.5 h-[2px] w-full overflow-hidden bg-[#E1FAD6]/25">
                   {isActive ? (
                     <motion.div
                       key={`progress-${slide.slug}-${activeIndex}`}
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
                       transition={{ duration: 6.5, ease: 'linear' }}
-                      className="h-full w-full origin-left bg-[#79aba1]"
+                      className="h-full w-full origin-left bg-[#C4E057]"
                     />
                   ) : (
-                    <div className="h-full w-0 bg-[#79aba1] transition-all duration-200 group-hover:w-1/2" />
+                    <div className="h-full w-0 bg-[#C4E057] transition-all duration-200 group-hover:w-1/2" />
                   )}
                 </div>
                 <span
                   className={`font-mono-tabular text-[11px] transition-colors ${
                     isActive
-                      ? 'text-[#79aba1]'
-                      : 'text-[#83969e] group-hover:text-[#e2e6cf]'
+                      ? 'text-[#C4E057]'
+                      : 'text-[#E1FAD6]/75 group-hover:text-[#E1FAD6]'
                   }`}
                 >
                   0{idx + 1} · {slide.province}
@@ -673,8 +673,8 @@ export function HeroSection({
                 <span
                   className={`mt-0.5 text-sm font-semibold transition-colors ${
                     isActive
-                      ? 'text-[#f3f5ea]'
-                      : 'text-[#e2e6cf]/70 group-hover:text-[#f3f5ea]'
+                      ? 'text-white'
+                      : 'text-[#E1FAD6]/80 group-hover:text-white'
                   }`}
                 >
                   {slide.place}

@@ -166,18 +166,18 @@ export default function App() {
   };
 
   const appContent = (
-    <div className="min-h-screen bg-[#162925] text-[#e2e6cf]">
+    <div className="min-h-screen bg-[#0A1B03] text-white">
       <EditorialPreloader onComplete={() => setPreloaderDone(true)} />
 
       {MAPS_API_KEY && quotaExceeded && (
-        <div className="sticky top-0 z-50 border-b border-[#83969e]/40 bg-[#e2e6cf] px-4 py-2.5 text-center text-xs text-[#283e39] shadow-sm md:text-sm">
+        <div className="sticky top-0 z-50 border-b border-[#0A1B03]/15 bg-[#E1FAD6] px-4 py-2.5 text-center text-xs text-[#0A1B03] shadow-sm md:text-sm">
           <span>
             Google Maps Platform quota reached. If you are the app owner, visit{' '}
             <a
               href="https://developers.google.com/maps/documentation/javascript/error-messages"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#1e302c] underline hover:text-[#283e39]"
+              className="font-semibold text-[#0A1B03] underline hover:opacity-80"
             >
               Google Maps documentation
             </a>{' '}

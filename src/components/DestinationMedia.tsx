@@ -19,10 +19,10 @@ export function DestinationMedia({
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className={`relative overflow-hidden bg-[#1e302c] ${className}`}>
+    <div className={`relative overflow-hidden bg-[#13260B] ${className}`}>
       {!loaded && !failed && (
         <div
-          className="skeleton-shimmer absolute inset-0 bg-[#314b45]"
+          className="skeleton-shimmer absolute inset-0 bg-[#1A3110]"
           aria-hidden="true"
         />
       )}
@@ -40,9 +40,9 @@ export function DestinationMedia({
           }`}
         />
       ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#1e302c] to-[#283e39] p-6 text-center text-[#e2e6cf]">
+        <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0A1B03] to-[#1A3110] p-6 text-center text-[#E1FAD6]">
           {subtitle && (
-            <span className="font-mono-tabular text-[11px] tracking-widest text-[#79aba1]">
+            <span className="font-mono-tabular text-[11px] tracking-widest text-[#C4E057]">
               {subtitle}
             </span>
           )}

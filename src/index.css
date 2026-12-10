@@ -2,18 +2,18 @@
 
 @layer base {
   :root {
-    --bg-abyssal-pine: #0d221f;
-    --bg-outer-space-deep: #182b27;
-    --bg-outer-space: #253b36;
-    --bg-outer-space-elevated: #2f4943;
-    --bg-kidnapper-light: #eef1e4;
-    --bg-kidnapper: #e2e6cf;
-    --bg-kidnapper-deep: #d5dac0;
-    --ink-regent-gray: #83969e;
-    --accent-acapulco: #79aba1;
-    --accent-acapulco-bright: #90c2b8;
-    --ink-light: #e2e6cf;
-    --ink-dark: #253b36;
+    --bg-forest-deep: #0A1B03;
+    --bg-forest-mid: #13260B;
+    --bg-forest-elevated: #1A3110;
+    --bg-mint-soft: #E1FAD6;
+    --bg-white: #FFFFFF;
+    --accent-lime: #C4E057;
+    --accent-lime-hover: #D2EB70;
+    --ink-light: #FFFFFF;
+    --ink-mint: #E1FAD6;
+    --ink-dark: #0A1B03;
+    --ink-muted-dark: #3F5535;
+    --ink-muted-light: #B6CEA9;
     --font-display: "Bricolage Grotesque", system-ui, sans-serif;
     --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -22,7 +22,7 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: var(--bg-outer-space-deep);
+    background-color: var(--bg-forest-deep);
     color: var(--ink-light);
   }
 
@@ -45,60 +45,52 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Harmonized surface & blend utilities */
+/* Harmonized surface & blend utilities using #0A1B03, #E1FAD6, #C4E057, and White */
 .veya-band-deep {
-  background:
-    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(121, 171, 161, 0.08), transparent 70%),
-    linear-gradient(180deg, #162925 0%, #1e312d 50%, #243a35 100%);
+  background: linear-gradient(180deg, #0A1B03 0%, #102308 55%, #13260B 100%);
 }
 
 .veya-band-dark {
-  background:
-    radial-gradient(ellipse 75% 45% at 80% 10%, rgba(121, 171, 161, 0.07), transparent 65%),
-    linear-gradient(180deg, #243a35 0%, #283e39 55%, #203430 100%);
+  background: linear-gradient(180deg, #13260B 0%, #0E1F07 55%, #0A1B03 100%);
 }
 
 .veya-band-cream {
-  background:
-    radial-gradient(ellipse 85% 50% at 20% 0%, rgba(121, 171, 161, 0.14), transparent 65%),
-    radial-gradient(ellipse 70% 45% at 85% 100%, rgba(40, 62, 57, 0.08), transparent 60%),
-    linear-gradient(180deg, #ecefda 0%, #e4e8d2 50%, #dbe0c6 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4FCEE 58%, #E1FAD6 100%);
 }
 
 .veya-card-dark {
-  background: linear-gradient(160deg, rgba(52, 79, 73, 0.92) 0%, rgba(36, 58, 53, 0.96) 100%);
-  box-shadow: inset 0 1px 0 0 rgba(226, 230, 207, 0.07);
+  background: linear-gradient(160deg, #1B3311 0%, #112309 100%);
+  box-shadow: inset 0 1px 0 0 rgba(225, 250, 214, 0.08);
 }
 
 .veya-card-cream {
-  background: linear-gradient(165deg, rgba(246, 248, 239, 0.94) 0%, rgba(235, 239, 222, 0.92) 100%);
+  background: linear-gradient(165deg, #FFFFFF 0%, #F4FCEE 100%);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.65),
-    0 12px 32px -18px rgba(24, 43, 39, 0.22);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 14px 34px -18px rgba(10, 27, 3, 0.16);
 }
 
-/* Soft tonal seam bridges between dark & cream bands */
+/* Soft tonal seam bridges between #0A1B03 dark & White/#E1FAD6 light bands */
 .veya-seam-dark-to-cream {
   background: linear-gradient(
     180deg,
-    #203430 0%,
-    #2b423d 18%,
-    #4c665f 42%,
-    #8aa296 68%,
-    #c6cfb7 86%,
-    #ecefda 100%
+    #0A1B03 0%,
+    #1F3615 20%,
+    #587549 46%,
+    #A9C798 72%,
+    #E1FAD6 88%,
+    #FFFFFF 100%
   );
 }
 
 .veya-seam-cream-to-deep {
   background: linear-gradient(
     180deg,
-    #dbe0c6 0%,
-    #bcc5ad 18%,
-    #7e9489 45%,
-    #3d5750 74%,
-    #1b2e2a 92%,
-    #132420 100%
+    #E1FAD6 0%,
+    #B5D3A5 22%,
+    #668456 48%,
+    #253C1A 76%,
+    #0A1B03 100%
   );
 }
 
@@ -119,7 +111,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(226, 230, 207, 0.1) 50%,
+    rgba(225, 250, 214, 0.12) 50%,
     transparent 100%
   );
   animation: shimmerSweep 1.35s cubic-bezier(0.16, 1, 0.3, 1) infinite;

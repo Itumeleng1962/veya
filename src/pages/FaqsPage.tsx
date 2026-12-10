@@ -20,9 +20,9 @@ export function FaqsPage({ onNavigatePath }: FaqsPageProps) {
       : FAQS.filter((item) => item.topic === activeTopic);
 
   return (
-    <div className="min-h-screen bg-[#162925] text-[#253b36]">
-      {/* Outer Space Header Band */}
-      <section className="relative overflow-hidden bg-[#203430] py-16 text-[#e2e6cf] sm:py-24">
+    <div className="min-h-screen bg-[#0A1B03] text-[#0A1B03]">
+      {/* Deep Forest Header Band */}
+      <section className="relative overflow-hidden bg-[#0A1B03] py-16 text-white sm:py-24">
         <div className="pointer-events-none absolute inset-0">
           <DestinationMedia
             src={EDITORIAL_IMAGES.lodgeVeranda}
@@ -32,22 +32,22 @@ export function FaqsPage({ onNavigatePath }: FaqsPageProps) {
           />
         </div>
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0d221f]/75 via-[#0d221f]/35 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A1B03]/75 via-[#0A1B03]/35 to-transparent"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#203430] to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0A1B03] to-transparent"
           aria-hidden="true"
         />
 
         <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8">
-          <p className="font-mono-tabular text-xs font-medium tracking-wider text-[#79aba1]">
+          <p className="font-mono-tabular text-xs font-medium tracking-wider text-[#C4E057]">
             FREQUENTLY ASKED QUESTIONS
           </p>
-          <h1 className="mt-3 font-display text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.03] tracking-[-0.035em] text-[#f3f5ea]">
+          <h1 className="mt-3 font-display text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.03] tracking-[-0.035em] text-white drop-shadow-[0_2px_12px_rgba(10,27,3,0.75)]">
             Clarity before you pack.
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#e2e6cf]/85 sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#E1FAD6] drop-shadow-[0_1px_8px_rgba(10,27,3,0.75)] sm:text-lg">
             Everything you need to know about return Johannesburg transport, per-person
             sharing estimates, group capacity, and how written quotations work.
           </p>
@@ -61,17 +61,17 @@ export function FaqsPage({ onNavigatePath }: FaqsPageProps) {
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <p className="font-mono-tabular text-xs font-medium tracking-wider text-[#2c584f]">
+              <p className="font-mono-tabular text-xs font-medium tracking-wider text-[#3F5535]">
                 FILTER BY TOPIC
               </p>
-              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#283e39]">
+              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0A1B03]">
                 Select a category
               </h2>
 
               <div
                 role="tablist"
                 aria-label="FAQ topics"
-                className="mt-5 flex flex-wrap gap-1.5 rounded-xl bg-[#d5dac0] p-1.5"
+                className="mt-5 flex flex-wrap gap-1.5 rounded-xl bg-[#E1FAD6] p-1.5"
               >
                 {TOPICS.map((topic) => {
                   const active = activeTopic === topic;
@@ -86,14 +86,14 @@ export function FaqsPage({ onNavigatePath }: FaqsPageProps) {
                         setOpenIndex(0);
                       }}
                       className={`relative min-h-10 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
-                        active ? 'text-[#e2e6cf]' : 'text-[#4a5b58] hover:text-[#283e39]'
+                        active ? 'text-white' : 'text-[#3F5535] hover:text-[#0A1B03]'
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="faq-page-topic-bg"
                           transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                          className="absolute inset-0 rounded-lg bg-[#283e39]"
+                          className="absolute inset-0 rounded-lg bg-[#0A1B03]"
                         />
                       )}
                       <span className="relative z-10">{topic}</span>
@@ -102,11 +102,11 @@ export function FaqsPage({ onNavigatePath }: FaqsPageProps) {
                 })}
               </div>
 
-              <div className="veya-card-cream mt-8 rounded-2xl border border-[#283e39]/12 p-6">
-                <h3 className="font-display text-lg font-semibold text-[#283e39]">
+              <div className="veya-card-cream mt-8 rounded-2xl border border-[#0A1B03]/12 p-6">
+                <h3 className="font-display text-lg font-semibold text-[#0A1B03]">
                   Ready to check dates?
                 </h3>
-                <p className="mt-2 text-sm text-[#4a5b58]">
+                <p className="mt-2 text-sm text-[#3F5535]">
                   Build a tailored enquiry brief in under a minute with zero upfront
                   payment.
                 </p>
@@ -114,15 +114,15 @@ export function FaqsPage({ onNavigatePath }: FaqsPageProps) {
                   <button
                     type="button"
                     onClick={() => onNavigatePath('/enquire')}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#283e39] px-4 py-2.5 text-xs font-bold text-[#e2e6cf] transition-colors hover:bg-[#1e302c]"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#0A1B03] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#1A3110]"
                   >
                     <span>Plan Escape</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#79aba1]" aria-hidden="true" />
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#C4E057]" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     onClick={() => onNavigatePath('/routes')}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#83969e]/45 px-4 py-2.5 text-xs font-semibold text-[#283e39] transition-colors hover:border-[#283e39]"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#0A1B03]/25 bg-white px-4 py-2.5 text-xs font-semibold text-[#0A1B03] transition-colors hover:border-[#0A1B03]"
                   >
                     <span>View Live Routes</span>
                   </button>
@@ -130,7 +130,7 @@ export function FaqsPage({ onNavigatePath }: FaqsPageProps) {
               </div>
             </div>
 
-            <div className="divide-y divide-[#83969e]/30 border-t border-b border-[#83969e]/30 lg:col-span-8">
+            <div className="divide-y divide-[#0A1B03]/15 border-t border-b border-[#0A1B03]/15 lg:col-span-8">
               {visibleFaqs.map((faq, index) => {
                 const isOpen = openIndex === index;
                 return (
@@ -139,17 +139,17 @@ export function FaqsPage({ onNavigatePath }: FaqsPageProps) {
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setOpenIndex(isOpen ? null : index)}
-                      className="flex min-h-14 w-full items-center justify-between gap-4 py-4 text-left focus-visible:outline-2 focus-visible:outline-[#283e39]"
+                      className="flex min-h-14 w-full items-center justify-between gap-4 py-4 text-left focus-visible:outline-2 focus-visible:outline-[#0A1B03]"
                     >
                       <div>
-                        <span className="font-mono-tabular text-[11px] font-medium uppercase tracking-wider text-[#2c584f]">
+                        <span className="font-mono-tabular text-[11px] font-medium uppercase tracking-wider text-[#3F5535]">
                           {faq.topic}
                         </span>
-                        <div className="mt-0.5 font-display text-base font-semibold text-[#283e39] sm:text-lg">
+                        <div className="mt-0.5 font-display text-base font-semibold text-[#0A1B03] sm:text-lg">
                           {faq.question}
                         </div>
                       </div>
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#83969e]/45 text-[#283e39]">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#0A1B03]/25 bg-white text-[#0A1B03]">
                         {isOpen ? (
                           <Minus className="h-4 w-4" aria-hidden="true" />
                         ) : (
@@ -167,7 +167,7 @@ export function FaqsPage({ onNavigatePath }: FaqsPageProps) {
                           transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                           className="overflow-hidden"
                         >
-                          <p className="pb-5 pr-10 text-sm leading-relaxed text-[#4a5b58]">
+                          <p className="pb-5 pr-10 text-sm leading-relaxed text-[#3F5535]">
                             {faq.answer}
                           </p>
                         </motion.div>

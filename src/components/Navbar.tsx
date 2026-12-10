@@ -36,19 +36,19 @@ export function Navbar({ currentPath, onNavigatePath }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#79aba1]/20 bg-gradient-to-b from-[#132622] to-[#1d322d]">
+    <header className="sticky top-0 z-40 border-b border-[#E1FAD6]/15 bg-[#0A1B03]">
       {/* Top Contact Utility Header */}
-      <div className="border-b border-[#79aba1]/15 bg-[#0e221f] text-[#e2e6cf]">
+      <div className="border-b border-[#E1FAD6]/10 bg-[#071402] text-[#E1FAD6]">
         <div className="mx-auto flex h-9 max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8">
-          <span className="hidden truncate text-[11px] font-medium text-[#e2e6cf]/75 sm:inline">
+          <span className="hidden truncate text-[11px] font-medium text-[#E1FAD6]/80 sm:inline">
             Veya Escapes · Return Transport from Johannesburg
           </span>
           <div className="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-end">
             <a
               href="tel:080000000"
-              className="inline-flex items-center gap-1.5 font-mono-tabular text-xs font-semibold text-[#e2e6cf] whitespace-nowrap transition-colors hover:text-[#79aba1] focus-visible:outline-2 focus-visible:outline-[#79aba1]"
+              className="inline-flex items-center gap-1.5 font-mono-tabular text-xs font-semibold text-white whitespace-nowrap transition-colors hover:text-[#C4E057] focus-visible:outline-2 focus-visible:outline-[#C4E057]"
             >
-              <Phone className="h-3.5 w-3.5 text-[#79aba1]" aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5 text-[#C4E057]" aria-hidden="true" />
               <span>080000000</span>
             </a>
 
@@ -56,7 +56,7 @@ export function Navbar({ currentPath, onNavigatePath }: NavbarProps) {
               href="https://wa.me/2780000000"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#79aba1] px-2.5 py-1 text-[11px] font-bold text-[#182824] whitespace-nowrap transition-colors hover:bg-[#8ec0b6] focus-visible:outline-2 focus-visible:outline-[#79aba1]"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#C4E057] px-2.5 py-1 text-[11px] font-bold text-[#0A1B03] whitespace-nowrap transition-colors hover:bg-[#D2EB70] focus-visible:outline-2 focus-visible:outline-[#C4E057]"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -81,7 +81,7 @@ export function Navbar({ currentPath, onNavigatePath }: NavbarProps) {
             handleNavClick('/');
           }}
           aria-label="Veya Escapes Home"
-          className="rounded-md whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#79aba1]"
+          className="rounded-md whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#C4E057]"
         >
           <VeyaLogo variant="header" />
         </a>
@@ -101,10 +101,10 @@ export function Navbar({ currentPath, onNavigatePath }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick(item.path);
                 }}
-                className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#79aba1] ${
+                className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#C4E057] ${
                   isActive
-                    ? 'text-[#f3f5ea]'
-                    : 'text-[#e2e6cf]/75 hover:text-[#f3f5ea]'
+                    ? 'text-white'
+                    : 'text-[#E1FAD6]/80 hover:text-white'
                 }`}
               >
                 {item.label}
@@ -112,7 +112,7 @@ export function Navbar({ currentPath, onNavigatePath }: NavbarProps) {
                   <motion.span
                     layoutId="nav-gold-underline"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#79aba1]"
+                    className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#C4E057]"
                   />
                 )}
               </a>
@@ -131,7 +131,7 @@ export function Navbar({ currentPath, onNavigatePath }: NavbarProps) {
               e.preventDefault();
               handleNavClick('/enquire');
             }}
-            className="hidden min-h-10 items-center gap-2 rounded-lg bg-[#79aba1] px-4 py-2 text-xs font-bold text-[#182824] whitespace-nowrap shrink-0 transition-colors hover:bg-[#8ec0b6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79aba1] sm:inline-flex"
+            className="hidden min-h-10 items-center gap-2 rounded-lg bg-[#C4E057] px-4 py-2 text-xs font-bold text-[#0A1B03] whitespace-nowrap shrink-0 transition-colors hover:bg-[#D2EB70] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C4E057] sm:inline-flex"
           >
             <span>Plan Escape</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -142,7 +142,7 @@ export function Navbar({ currentPath, onNavigatePath }: NavbarProps) {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#83969e]/40 text-[#e2e6cf] transition-colors hover:bg-[#314b45] md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E1FAD6]/30 text-white transition-colors hover:bg-[#13260B] md:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -156,7 +156,7 @@ export function Navbar({ currentPath, onNavigatePath }: NavbarProps) {
       {/* Scroll-linked progress hairline */}
       <motion.div
         style={{ scaleX }}
-        className="h-[2px] w-full origin-left bg-[#79aba1]"
+        className="h-[2px] w-full origin-left bg-[#C4E057]"
         aria-hidden="true"
       />
 
@@ -168,7 +168,7 @@ export function Navbar({ currentPath, onNavigatePath }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="border-t border-[#79aba1]/15 bg-gradient-to-b from-[#182c28] to-[#213732] px-5 pb-6 pt-4 md:hidden"
+            className="border-t border-[#E1FAD6]/15 bg-[#0A1B03] px-5 pb-6 pt-4 md:hidden"
           >
             <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
               {NAV_LINKS.map((item) => (
@@ -181,8 +181,8 @@ export function Navbar({ currentPath, onNavigatePath }: NavbarProps) {
                   }}
                   className={`flex min-h-11 items-center rounded-lg px-3 text-base font-medium transition-colors ${
                     isPathActive(item.path)
-                      ? 'bg-[#314b45] text-[#79aba1]'
-                      : 'text-[#e2e6cf]/80 hover:bg-[#314b45]/60 hover:text-[#f3f5ea]'
+                      ? 'bg-[#13260B] text-[#C4E057]'
+                      : 'text-[#E1FAD6]/85 hover:bg-[#13260B] hover:text-white'
                   }`}
                 >
                   {item.label}
@@ -194,7 +194,7 @@ export function Navbar({ currentPath, onNavigatePath }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick('/enquire');
                 }}
-                className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#79aba1] px-4 py-2.5 text-sm font-bold text-[#182824]"
+                className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#C4E057] px-4 py-2.5 text-sm font-bold text-[#0A1B03]"
               >
                 <span>Plan Escape</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

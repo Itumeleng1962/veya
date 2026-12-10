@@ -27,9 +27,9 @@ const PILLARS = [
 
 export function AboutPage({ onNavigatePath }: AboutPageProps) {
   return (
-    <div className="min-h-screen bg-[#162925] text-[#e2e6cf]">
+    <div className="min-h-screen bg-[#0A1B03] text-[#E1FAD6]">
       {/* Dedicated Photographic Page Hero */}
-      <section className="relative overflow-hidden bg-[#203430] py-16 text-[#e2e6cf] sm:py-24">
+      <section className="relative overflow-hidden bg-[#0A1B03] py-16 text-white sm:py-24">
         <div className="pointer-events-none absolute inset-0">
           <DestinationMedia
             src={EDITORIAL_IMAGES.lodgeVeranda}
@@ -39,22 +39,22 @@ export function AboutPage({ onNavigatePath }: AboutPageProps) {
           />
         </div>
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0d221f]/75 via-[#0d221f]/35 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A1B03]/75 via-[#0A1B03]/35 to-transparent"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#203430] to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0A1B03] to-transparent"
           aria-hidden="true"
         />
 
         <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8">
-          <p className="font-mono-tabular text-xs font-medium tracking-wider text-[#79aba1]">
+          <p className="font-mono-tabular text-xs font-medium tracking-wider text-[#C4E057]">
             ABOUT VEYA ESCAPES
           </p>
-          <h1 className="mt-3 max-w-3xl font-display text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.03] tracking-[-0.035em] text-[#f3f5ea]">
+          <h1 className="mt-3 max-w-3xl font-display text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.03] tracking-[-0.035em] text-white drop-shadow-[0_2px_12px_rgba(10,27,3,0.75)]">
             Stays and return transport in one calm rhythm.
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#e2e6cf]/85 sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#E1FAD6] drop-shadow-[0_1px_8px_rgba(10,27,3,0.75)] sm:text-lg">
             Veya Escapes strips away fragmented weekend planning across South Africa. One
             clear per-person sharing baseline pairs curated 3–5 night stays with return
             road transport from Johannesburg.
@@ -65,7 +65,7 @@ export function AboutPage({ onNavigatePath }: AboutPageProps) {
       <div className="veya-seam-dark-to-cream h-14 sm:h-20" aria-hidden="true" />
 
       {/* Editorial Inclusions Band */}
-      <section className="veya-band-cream py-16 text-[#253b36] sm:py-24">
+      <section className="veya-band-cream py-16 text-[#0A1B03] sm:py-24">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <motion.div
@@ -74,13 +74,13 @@ export function AboutPage({ onNavigatePath }: AboutPageProps) {
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-5"
             >
-              <p className="font-mono-tabular text-xs font-medium tracking-wider text-[#2c584f]">
+              <p className="font-mono-tabular text-xs font-medium tracking-wider text-[#3F5535]">
                 THE VEYA STANDARD
               </p>
-              <h2 className="mt-3 font-display text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#253b36]">
+              <h2 className="mt-3 font-display text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0A1B03]">
                 Transparent packages, zero guesswork.
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-[#425551]">
+              <p className="mt-5 text-base leading-relaxed text-[#3F5535]">
                 Rather than forcing travellers to juggle separate car hire, transfers, and
                 room bookings, every getaway concept presents a unified baseline—while
                 leaving guided excursions and dining completely open to your taste.
@@ -93,11 +93,11 @@ export function AboutPage({ onNavigatePath }: AboutPageProps) {
               transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7"
             >
-              <div className="veya-card-cream rounded-2xl border border-[#283e39]/12 p-7">
-                <h3 className="font-display text-lg font-semibold text-[#253b36]">
+              <div className="veya-card-cream rounded-2xl border border-[#0A1B03]/12 p-7">
+                <h3 className="font-display text-lg font-semibold text-[#0A1B03]">
                   Included in every estimate
                 </h3>
-                <ul className="mt-5 space-y-3 text-sm text-[#425551]">
+                <ul className="mt-5 space-y-3 text-sm text-[#3F5535]">
                   {[
                     '3, 4, or 5 nights arranged accommodation',
                     'Free return road transport from Johannesburg',
@@ -106,7 +106,7 @@ export function AboutPage({ onNavigatePath }: AboutPageProps) {
                   ].map((line) => (
                     <li key={line} className="flex items-start gap-2.5">
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#2c584f]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#0A1B03]"
                         aria-hidden="true"
                       />
                       <span>{line}</span>
@@ -115,11 +115,11 @@ export function AboutPage({ onNavigatePath }: AboutPageProps) {
                 </ul>
               </div>
 
-              <div className="rounded-2xl border border-[#283e39]/12 bg-gradient-to-br from-[#dce3cf]/90 to-[#cfd8c5]/90 p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]">
-                <h3 className="font-display text-lg font-semibold text-[#253b36]">
+              <div className="rounded-2xl border border-[#0A1B03]/12 bg-[#E1FAD6] p-7 shadow-sm">
+                <h3 className="font-display text-lg font-semibold text-[#0A1B03]">
                   Confirmed prior to booking
                 </h3>
-                <ul className="mt-5 space-y-3 text-sm text-[#425551]">
+                <ul className="mt-5 space-y-3 text-sm text-[#3F5535]">
                   <li>
                     Displayed figures are indicative planning rates subject to dates,
                     group size, and property availability.
@@ -141,8 +141,8 @@ export function AboutPage({ onNavigatePath }: AboutPageProps) {
 
       <div className="veya-seam-cream-to-deep h-14 sm:h-20" aria-hidden="true" />
 
-      {/* Three Operational Pillars on Outer Space */}
-      <section className="veya-band-deep py-20 text-[#e2e6cf]">
+      {/* Three Operational Pillars on Deep Forest */}
+      <section className="veya-band-deep py-20 text-[#E1FAD6]">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {PILLARS.map((pillar, idx) => {
@@ -154,13 +154,13 @@ export function AboutPage({ onNavigatePath }: AboutPageProps) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-60px' }}
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
-                  className="veya-card-dark rounded-2xl border border-[#79aba1]/20 p-7"
+                  className="veya-card-dark rounded-2xl border border-[#E1FAD6]/15 p-7"
                 >
-                  <Icon className="h-5 w-5 text-[#79aba1]" aria-hidden="true" />
-                  <h3 className="mt-4 font-display text-xl font-semibold text-[#f3f5ea]">
+                  <Icon className="h-5 w-5 text-[#C4E057]" aria-hidden="true" />
+                  <h3 className="mt-4 font-display text-xl font-semibold text-white">
                     {pillar.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#e2e6cf]/80">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#E1FAD6]/85">
                     {pillar.body}
                   </p>
                 </motion.div>
@@ -172,7 +172,7 @@ export function AboutPage({ onNavigatePath }: AboutPageProps) {
             <button
               type="button"
               onClick={() => onNavigatePath('/destinations')}
-              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#79aba1] px-6 py-3 text-sm font-bold text-[#182824] transition-colors hover:bg-[#8ec0b6]"
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#C4E057] px-6 py-3 text-sm font-bold text-[#0A1B03] transition-colors hover:bg-[#D2EB70]"
             >
               <span>Browse 9 Provinces</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -180,10 +180,10 @@ export function AboutPage({ onNavigatePath }: AboutPageProps) {
             <button
               type="button"
               onClick={() => onNavigatePath('/enquire')}
-              className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#83969e]/45 bg-[#314b45] px-6 py-3 text-sm font-semibold text-[#e2e6cf] transition-colors hover:border-[#79aba1]"
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#E1FAD6]/35 bg-[#13260B] px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-[#C4E057]"
             >
               <span>Plan Your Escape</span>
-              <ArrowUpRight className="h-4 w-4 text-[#79aba1]" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4 text-[#C4E057]" aria-hidden="true" />
             </button>
           </div>
         </div>
