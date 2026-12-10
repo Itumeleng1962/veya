@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { APIProvider } from '@vis.gl/react-google-maps';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { HeroSection, type HeroSearchCriteria } from './components/HeroSection';
-import { VeyaCinemaSection } from './components/VeyaCinemaSection';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { type HeroSearchCriteria } from './components/HeroSection';
 import { EditorialPreloader } from './components/EditorialPreloader';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -13,6 +13,9 @@ import { RoutesPage } from './pages/RoutesPage';
 import { AboutPage } from './pages/AboutPage';
 import { FaqsPage } from './pages/FaqsPage';
 import { EnquirePage, type EnquiryPrefill } from './pages/EnquirePage';
+import { AuthPage } from './pages/AuthPage';
+import { AccountPage } from './pages/AccountPage';
+import { AdminDashboardPage } from './pages/AdminDashboardPage';
 
 const MAPS_API_KEY = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '').trim();
 
@@ -21,7 +24,8 @@ function normalizePath(rawPath: string): string {
   return cleaned === '' ? '/' : cleaned;
 }
 
-export default function App() {
+function AppContent() {
+  const { isAdmin } = useAuth();
   const [preloaderDone, setPreloaderDone] = useState(false);
   const [currentPath, setCurrentPath] = useState<string>(() =>
     normalizePath(window.location.pathname),
@@ -30,6 +34,7 @@ export default function App() {
   const [heroSearch, setHeroSearch] = useState<HeroSearchCriteria | null>(null);
   const [enquiryPrefill, setEnquiryPrefill] = useState<EnquiryPrefill | null>(null);
   const [quotaExceeded, setQuotaExceeded] = useState(false);
+  const [authReturnPath, setAuthReturnPath] = useState<string>('/account');
 
   useEffect(() => {
     const onQuotaExceeded = () => setQuotaExceeded(true);
@@ -46,17 +51,27 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const navigatePath = useCallback((nextPath: string) => {
-    const normalized = normalizePath(nextPath);
-    if (normalized !== '/destinations') {
-      setProvinceFilter('');
-    }
-    if (window.location.pathname !== normalized) {
-      window.history.pushState({}, '', normalized);
-    }
-    setCurrentPath(normalized);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const navigatePath = useCallback(
+    (nextPath: string) => {
+      const normalized = normalizePath(nextPath);
+      if (
+        (normalized === '/login' || normalized === '/signup') &&
+        currentPath !== '/login' &&
+        currentPath !== '/signup'
+      ) {
+        setAuthReturnPath(currentPath === '/' ? '/account' : currentPath);
+      }
+      if (normalized !== '/destinations') {
+        setProvinceFilter('');
+      }
+      if (window.location.pathname !== normalized) {
+        window.history.pushState({}, '', normalized);
+      }
+      setCurrentPath(normalized);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [currentPath],
+  );
 
   const handleQuickFilterProvince = useCallback((province: string) => {
     setProvinceFilter(province);
@@ -123,6 +138,7 @@ export default function App() {
           initialPreferredDate={heroSearch?.checkIn || undefined}
           onBackToDestinations={() => navigatePath('/destinations')}
           onSelectDestination={(nextSlug) => navigatePath(`/destinations/${nextSlug}`)}
+          onRequireAuth={() => navigatePath('/login')}
           onEnquire={handleEnquireFromDestination}
         />
       );
@@ -152,6 +168,48 @@ export default function App() {
           heroSearch={heroSearch}
           onOpenDestinationPage={(slug) => navigatePath(`/destinations/${slug}`)}
         />
+      );
+    }
+
+    if (currentPath === '/login' || currentPath === '/signup') {
+      return (
+        <AuthPage
+          initialMode={currentPath === '/signup' ? 'signup' : 'login'}
+          onSwitchMode={(nextMode) => {
+            const target = nextMode === 'signup' ? '/signup' : '/login';
+            if (window.location.pathname !== target) {
+              window.history.replaceState({}, '', target);
+            }
+            setCurrentPath(target);
+          }}
+          onSuccess={(signedInUser) => {
+            if (signedInUser?.role === 'admin') {
+              navigatePath('/admin');
+              return;
+            }
+            const nextDest =
+              authReturnPath && authReturnPath !== '/admin'
+                ? authReturnPath
+                : '/account';
+            navigatePath(nextDest);
+          }}
+        />
+      );
+    }
+
+    if (currentPath === '/admin') {
+      return <AdminDashboardPage onNavigatePath={navigatePath} />;
+    }
+
+    if (
+      currentPath === '/account' ||
+      currentPath === '/profile' ||
+      currentPath === '/dashboard'
+    ) {
+      return isAdmin ? (
+        <AdminDashboardPage onNavigatePath={navigatePath} />
+      ) : (
+        <AccountPage onNavigatePath={navigatePath} />
       );
     }
 
@@ -219,5 +277,13 @@ export default function App() {
         appContent
       )}
     </MotionConfig>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
   );
 }

@@ -6,7 +6,9 @@ interface VeyaCinemaSectionProps {
 }
 
 const FLAGSHIP_VIDEO_SRC = '/src/assets/media/veya-south-africa-reel.mp4';
+const FLAGSHIP_VIDEO_PLAYBACK_SRC = '/src/assets/media/veya-south-africa-reel.mp4#t=0,21.5';
 const FLAGSHIP_POSTER_SRC = '/src/assets/media/veya-reel-poster.jpg';
+const VIDEO_LOGO_OUTRO_START_SECONDS = 21.5;
 
 const VIDEO_CHAPTERS = [
   { label: 'Arrival', slug: 'knysna', time: 0.2 },
@@ -17,7 +19,6 @@ const VIDEO_CHAPTERS = [
   { label: 'Clarens', slug: 'clarens', time: 13.7 },
   { label: 'Jeffreys Bay', slug: 'jeffreys-bay', time: 16.4 },
   { label: 'Augrabies', slug: 'augrabies', time: 19.2 },
-  { label: 'Veya Logo', slug: 'knysna', time: 21.8 },
 ];
 
 export function VeyaCinemaSection({ onSelectDestination }: VeyaCinemaSectionProps) {
@@ -54,6 +55,17 @@ export function VeyaCinemaSection({ onSelectDestination }: VeyaCinemaSectionProp
     setVideoMuted(vid.muted);
   };
 
+  const handleTimeUpdate = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (vid.currentTime >= VIDEO_LOGO_OUTRO_START_SECONDS) {
+      vid.currentTime = 0;
+      if (!vid.paused) {
+        void vid.play().catch(() => {});
+      }
+    }
+  };
+
   return (
     <section className="veya-band-deep relative overflow-hidden py-20 text-[#E1FAD6] sm:py-24">
       <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8">
@@ -85,12 +97,13 @@ export function VeyaCinemaSection({ onSelectDestination }: VeyaCinemaSectionProp
           <div className="relative aspect-video w-full overflow-hidden bg-[#0A1B03]">
             <video
               ref={videoRef}
-              src={FLAGSHIP_VIDEO_SRC}
+              src={FLAGSHIP_VIDEO_PLAYBACK_SRC}
               poster={FLAGSHIP_POSTER_SRC}
               autoPlay
               muted={videoMuted}
               loop
               playsInline
+              onTimeUpdate={handleTimeUpdate}
               onPlay={() => setVideoPlaying(true)}
               onPause={() => setVideoPlaying(false)}
               className="h-full w-full object-cover"

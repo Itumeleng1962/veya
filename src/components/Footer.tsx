@@ -114,6 +114,15 @@ export function Footer({ onNavigatePath, onQuickFilterProvince }: FooterProps) {
                     FAQs
                   </button>
                 </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigatePath('/login')}
+                    className="transition-colors hover:text-[#C4E057]"
+                  >
+                    Log in / Sign up
+                  </button>
+                </li>
               </ul>
             </div>
 

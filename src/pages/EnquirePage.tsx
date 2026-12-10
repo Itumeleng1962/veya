@@ -17,6 +17,7 @@ import {
 import { DESTINATIONS, EDITORIAL_IMAGES, formatRands } from '../data/destinations';
 import { DestinationMedia } from '../components/DestinationMedia';
 import type { HeroSearchCriteria } from '../components/HeroSection';
+import { useAuth } from '../context/AuthContext';
 
 export interface EnquiryPrefill {
   destinationSlug: string;
@@ -96,9 +97,10 @@ export function EnquirePage({
   heroSearch,
   onOpenDestinationPage,
 }: EnquirePageProps) {
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('');
+  const { user, recordEnquiry } = useAuth();
+  const [name, setName] = useState(user?.fullName ?? '');
+  const [phone, setPhone] = useState(user?.phone ?? '');
+  const [email, setEmail] = useState(user?.email ?? '');
   const [contactMethod, setContactMethod] = useState<'WhatsApp' | 'Email' | 'Phone call'>(
     'WhatsApp',
   );
@@ -136,6 +138,19 @@ export function EnquirePage({
   const [submittedBrief, setSubmittedBrief] = useState<string | null>(null);
   const [referenceCode, setReferenceCode] = useState('');
   const [copied, setCopied] = useState(false);
+
+  // Autofill contact details and saved preferences when a signed-in user loads the Enquiry Studio
+  useEffect(() => {
+    if (!user) return;
+    setName((prev) => prev || user.fullName);
+    setEmail((prev) => prev || user.email);
+    setPhone((prev) => prev || user.phone);
+    setContactMethod(user.preferences.contactMethod);
+    setPickupHub(user.preferences.pickupHub);
+    setRoomSetup(user.preferences.roomSetup);
+    setMealBasis(user.preferences.mealBasis);
+    setNotes((prev) => prev || user.preferences.dietaryNotes);
+  }, [user]);
 
   // Sync prefill from destination detail estimator or homepage hero search
   useEffect(() => {
@@ -308,6 +323,19 @@ export function EnquirePage({
       setIsSubmitting(false);
       setSubmittedBrief(brief);
       setCopied(false);
+      recordEnquiry({
+        referenceCode: refId,
+        travellerName: trimmedName,
+        travellerEmail: trimmedEmail,
+        travellerPhone: trimmedPhone,
+        destinationName: destLabel,
+        destinationSlug,
+        travelWindow: dateWindow,
+        travellersCount: totalTravellers,
+        pickupHub: transportOption.startsWith('Self-drive') ? 'Self-drive' : pickupHub,
+        estimatedTotal,
+        brief,
+      });
     }, 380);
   };
 

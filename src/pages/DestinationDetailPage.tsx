@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import {
   ArrowLeft,
   ArrowUpRight,
+  Bookmark,
   Calendar,
   Check,
   Minus,
@@ -11,6 +12,7 @@ import {
 import { DESTINATIONS, formatRands, type Destination } from '../data/destinations';
 import { DestinationMedia } from '../components/DestinationMedia';
 import { RealRouteMap } from '../components/RealRouteMap';
+import { useAuth } from '../context/AuthContext';
 
 interface DestinationDetailPageProps {
   slug: string;
@@ -18,6 +20,7 @@ interface DestinationDetailPageProps {
   initialPreferredDate?: string;
   onBackToDestinations: () => void;
   onSelectDestination: (slug: string) => void;
+  onRequireAuth?: () => void;
   onEnquire: (payload: {
     destinationSlug: string;
     travellers: number;
@@ -31,10 +34,13 @@ export function DestinationDetailPage({
   initialPreferredDate,
   onBackToDestinations,
   onSelectDestination,
+  onRequireAuth,
   onEnquire,
 }: DestinationDetailPageProps) {
+  const { user, toggleSavedSlug } = useAuth();
   const destination: Destination =
     DESTINATIONS.find((d) => d.slug === slug) ?? DESTINATIONS[0];
+  const isSaved = Boolean(user?.savedSlugs.includes(destination.slug));
 
   const [travellers, setTravellers] = useState(initialTravellers ?? 2);
   const [preferredDate, setPreferredDate] = useState(initialPreferredDate ?? '');
@@ -67,7 +73,7 @@ export function DestinationDetailPage({
         />
 
         <div className="absolute inset-0 mx-auto flex max-w-[1320px] flex-col justify-between px-5 py-8 sm:px-8 sm:py-12">
-          <div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
               onClick={onBackToDestinations}
@@ -75,6 +81,25 @@ export function DestinationDetailPage({
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>All Destinations</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (!user) {
+                  onRequireAuth?.();
+                  return;
+                }
+                toggleSavedSlug(destination.slug);
+              }}
+              className={`inline-flex min-h-10 items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                isSaved
+                  ? 'border-[#C4E057] bg-[#C4E057] text-[#0A1B03]'
+                  : 'border-[#E1FAD6]/40 bg-[#0A1B03]/90 text-white hover:border-[#C4E057] hover:text-[#C4E057]'
+              }`}
+            >
+              <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{isSaved ? 'Saved to Account' : 'Save Getaway'}</span>
             </button>
           </div>
 
