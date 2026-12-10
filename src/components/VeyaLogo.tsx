@@ -19,7 +19,7 @@ export function VeyaCrest({
   const content = (
     <span
       style={{ width: size }}
-      className="inline-block overflow-hidden rounded-xl border border-[#79aba1]/30 bg-[#0d221f] shadow-sm"
+      className="relative inline-block overflow-hidden rounded-xl border border-[#79aba1]/25 bg-[#0d221f] shadow-[0_12px_30px_-14px_rgba(13,34,31,0.85)]"
     >
       <img
         src={VEYA_LOGO_SRC}
@@ -55,11 +55,7 @@ export function VeyaLogo({ variant = 'header', className = '' }: VeyaLogoProps) 
         transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
         className={`relative flex flex-col items-center text-center ${className}`}
       >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-60 w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#79aba1]/20 blur-3xl"
-        />
-        <div className="relative z-10 w-[min(88vw,500px)] overflow-hidden rounded-2xl border border-[#79aba1]/30 bg-[#0d221f] shadow-2xl">
+        <div className="relative z-10 w-[min(88vw,500px)] overflow-hidden rounded-2xl border border-[#79aba1]/25 bg-[#0d221f] shadow-[0_30px_80px_-20px_rgba(7,19,17,0.9)]">
           <img
             src={VEYA_LOGO_SRC}
             alt="Veya Escapes — Explore, Experience, Escape"
@@ -96,7 +92,7 @@ export function VeyaLogo({ variant = 'header', className = '' }: VeyaLogoProps) 
   if (variant === 'footer') {
     return (
       <span
-        className={`group inline-block w-[240px] overflow-hidden rounded-xl border border-[#79aba1]/30 bg-[#0d221f] shadow-md transition-transform duration-300 ease-out hover:scale-[1.02] sm:w-[268px] ${className}`}
+        className={`group relative inline-block w-[240px] overflow-hidden rounded-xl border border-[#79aba1]/25 bg-[#0d221f] shadow-[0_14px_34px_-14px_rgba(7,19,17,0.85)] transition-transform duration-300 ease-out hover:scale-[1.02] sm:w-[268px] ${className}`}
       >
         <img
           src={VEYA_LOGO_SRC}
@@ -111,7 +107,7 @@ export function VeyaLogo({ variant = 'header', className = '' }: VeyaLogoProps) 
   // Header variant
   return (
     <span
-      className={`group inline-flex h-[48px] items-center overflow-hidden rounded-lg border border-[#79aba1]/30 bg-[#0d221f] shadow-sm transition-transform duration-300 ease-out hover:border-[#79aba1]/65 sm:h-[52px] shrink-0 ${className}`}
+      className={`group relative inline-flex h-[48px] items-center overflow-hidden rounded-lg border border-[#79aba1]/25 bg-[#0d221f] shadow-[0_6px_18px_-8px_rgba(7,19,17,0.8)] transition-all duration-300 ease-out hover:border-[#79aba1]/50 sm:h-[52px] shrink-0 ${className}`}
     >
       <img
         src={VEYA_LOGO_SRC}

@@ -336,10 +336,10 @@ export function EnquirePage({
   const isSelfDrive = transportOption.startsWith('Self-drive');
 
   return (
-    <div className="min-h-screen bg-[#283e39] text-[#e2e6cf]">
+    <div className="min-h-screen bg-[#162925] text-[#e2e6cf]">
       {/* Dedicated Page Header */}
-      <section className="relative overflow-hidden border-b border-[#83969e]/25 bg-[#283e39] py-14 text-[#e2e6cf] sm:py-20">
-        <div className="pointer-events-none absolute inset-0 opacity-35">
+      <section className="relative overflow-hidden bg-[#243a35] py-14 text-[#e2e6cf] sm:py-20">
+        <div className="pointer-events-none absolute inset-0">
           <DestinationMedia
             src={selectedDestination ? selectedDestination.image : EDITORIAL_IMAGES.coastalDrive}
             alt={selectedDestination ? selectedDestination.name : 'South Africa coastal road'}
@@ -348,7 +348,11 @@ export function EnquirePage({
           />
         </div>
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#283e39]/85 via-[#283e39]/80 to-[#283e39]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0d221f]/75 via-[#0d221f]/35 to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#243a35] to-transparent"
           aria-hidden="true"
         />
 
@@ -367,14 +371,14 @@ export function EnquirePage({
       </section>
 
       {/* Main Two-Column Studio */}
-      <section className="py-14 sm:py-20">
+      <section className="veya-band-dark py-14 sm:py-20">
         <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-12">
           {/* Left Sticky Summary Sidebar */}
           <aside className="space-y-6 lg:col-span-4">
             <div className="lg:sticky lg:top-32 space-y-6">
               {selectedDestination && (
-                <div className="overflow-hidden rounded-2xl border border-[#83969e]/25 bg-[#314b45]">
-                  <div className="aspect-[16/10] w-full overflow-hidden">
+                <div className="veya-card-dark overflow-hidden rounded-2xl border border-[#79aba1]/20">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden">
                     <DestinationMedia
                       src={selectedDestination.image}
                       alt={selectedDestination.name}
@@ -404,7 +408,7 @@ export function EnquirePage({
                 </div>
               )}
 
-              <div className="space-y-3.5 rounded-2xl border border-[#83969e]/25 bg-[#314b45] p-6 text-sm">
+              <div className="veya-card-dark space-y-3.5 rounded-2xl border border-[#79aba1]/20 p-6 text-sm">
                 <p className="font-mono-tabular text-[11px] font-medium tracking-wider text-[#79aba1]">
                   LIVE ESCAPE SUMMARY
                 </p>
@@ -457,7 +461,7 @@ export function EnquirePage({
 
           {/* Right Form / Brief Output */}
           <div className="lg:col-span-8">
-            <div className="rounded-2xl border border-[#83969e]/25 bg-[#314b45] p-6 sm:p-9">
+            <div className="veya-card-dark rounded-2xl border border-[#79aba1]/20 p-6 sm:p-9">
               <AnimatePresence mode="wait">
                 {!submittedBrief ? (
                   <motion.form

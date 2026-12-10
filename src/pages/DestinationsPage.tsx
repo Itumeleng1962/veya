@@ -95,10 +95,10 @@ export function DestinationsPage({
   };
 
   return (
-    <div className="min-h-screen bg-[#283e39] text-[#e2e6cf]">
+    <div className="min-h-screen bg-[#162925] text-[#e2e6cf]">
       {/* Dedicated Page Header Banner */}
-      <section className="relative overflow-hidden border-b border-[#83969e]/25 bg-[#283e39] py-16 text-[#e2e6cf] sm:py-24">
-        <div className="pointer-events-none absolute inset-0 opacity-40">
+      <section className="relative overflow-hidden bg-[#243a35] py-16 text-[#e2e6cf] sm:py-24">
+        <div className="pointer-events-none absolute inset-0">
           <DestinationMedia
             src={EDITORIAL_IMAGES.coastalDrive}
             alt="South African coastal mountain pass"
@@ -107,7 +107,11 @@ export function DestinationsPage({
           />
         </div>
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#283e39]/85 via-[#283e39]/75 to-[#283e39]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0d221f]/75 via-[#0d221f]/35 to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#243a35] to-transparent"
           aria-hidden="true"
         />
 
@@ -153,7 +157,7 @@ export function DestinationsPage({
       </section>
 
       {/* Filter Studio & Grid */}
-      <section className="py-12 sm:py-16">
+      <section className="veya-band-dark py-12 sm:py-16">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
           <div className="flex flex-col gap-5 border-b border-[#83969e]/25 pb-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -296,7 +300,7 @@ export function DestinationsPage({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="mt-10 rounded-2xl border border-[#83969e]/25 bg-[#314b45] px-6 py-16 text-center"
+                className="veya-card-dark mt-10 rounded-2xl border border-[#79aba1]/20 px-6 py-16 text-center"
               >
                 <h3 className="font-display text-2xl font-semibold text-[#f3f5ea]">
                   No escapes match this combination.
@@ -340,7 +344,7 @@ export function DestinationsPage({
                         }}
                         whileHover={{ y: -4 }}
                         onClick={() => onSelectDestination(item.slug)}
-                        className={`group flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-[#83969e]/25 bg-[#314b45] transition-colors hover:border-[#79aba1] ${spanClass}`}
+                        className={`veya-card-dark group flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-[#79aba1]/20 transition-all hover:border-[#79aba1]/65 ${spanClass}`}
                       >
                         <div
                           className={`relative w-full overflow-hidden ${
@@ -355,10 +359,6 @@ export function DestinationsPage({
                               className="h-full w-full"
                             />
                           </div>
-                          <div
-                            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#314b45] via-transparent to-transparent"
-                            aria-hidden="true"
-                          />
                         </div>
 
                         <div className="flex flex-1 flex-col justify-between p-6">
@@ -410,7 +410,7 @@ export function DestinationsPage({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="mt-10 overflow-x-auto rounded-2xl border border-[#83969e]/25 bg-[#314b45]"
+                className="veya-card-dark mt-10 overflow-x-auto rounded-2xl border border-[#79aba1]/20"
               >
                 <table className="w-full min-w-[720px] text-left text-sm">
                   <thead className="border-b border-[#83969e]/25 font-mono-tabular text-[11px] uppercase tracking-wider text-[#e2e6cf]/65">

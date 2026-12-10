@@ -166,7 +166,7 @@ export default function App() {
   };
 
   const appContent = (
-    <div className="min-h-screen bg-[#283e39] text-[#e2e6cf]">
+    <div className="min-h-screen bg-[#162925] text-[#e2e6cf]">
       <EditorialPreloader onComplete={() => setPreloaderDone(true)} />
 
       {MAPS_API_KEY && quotaExceeded && (

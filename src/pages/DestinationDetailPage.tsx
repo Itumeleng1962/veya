@@ -51,9 +51,9 @@ export function DestinationDetailPage({
     .slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-[#283e39] text-[#e2e6cf]">
+    <div className="min-h-screen bg-[#162925] text-[#e2e6cf]">
       {/* Monumental Photographic Hero */}
-      <section className="relative h-[58vh] min-h-[420px] w-full overflow-hidden bg-[#283e39] text-[#e2e6cf]">
+      <section className="relative h-[58vh] min-h-[420px] w-full overflow-hidden bg-[#243a35] text-[#e2e6cf]">
         <DestinationMedia
           src={destination.image}
           alt={destination.name}
@@ -62,7 +62,7 @@ export function DestinationDetailPage({
           className="h-full w-full"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#283e39] via-[#283e39]/50 to-[#283e39]/60"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#243a35] via-transparent to-[#0d221f]/40"
           aria-hidden="true"
         />
 
@@ -71,7 +71,7 @@ export function DestinationDetailPage({
             <button
               type="button"
               onClick={onBackToDestinations}
-              className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#83969e]/45 bg-[#283e39]/80 px-3.5 py-2 text-xs font-semibold text-[#e2e6cf] backdrop-blur-md transition-colors hover:border-[#79aba1] hover:text-[#79aba1]"
+              className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#83969e]/50 bg-[#182c28] px-3.5 py-2 text-xs font-semibold text-[#e2e6cf] transition-colors hover:border-[#79aba1] hover:text-[#79aba1]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>All Destinations</span>
@@ -97,7 +97,7 @@ export function DestinationDetailPage({
       </section>
 
       {/* Main Content + Sticky Estimator */}
-      <section className="py-16 sm:py-20">
+      <section className="veya-band-dark py-16 sm:py-20">
         <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12">
           {/* Left Narrative, Itinerary & Live Route Map */}
           <div className="space-y-12 lg:col-span-7">
@@ -187,7 +187,7 @@ export function DestinationDetailPage({
 
           {/* Right Sticky Estimator Card */}
           <aside className="lg:col-span-5">
-            <div className="sticky top-32 rounded-2xl border border-[#83969e]/30 bg-[#314b45] p-7">
+            <div className="veya-card-dark sticky top-32 rounded-2xl border border-[#79aba1]/25 p-7">
               <div className="border-b border-[#83969e]/25 pb-5">
                 <span className="text-xs font-medium text-[#e2e6cf]/70">
                   Estimated base rate
@@ -293,7 +293,7 @@ export function DestinationDetailPage({
       </section>
 
       {/* Related Escapes */}
-      <section className="border-t border-[#83969e]/25 bg-[#1e302c] py-16 sm:py-20">
+      <section className="veya-band-deep border-t border-[#79aba1]/15 py-16 sm:py-20">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
           <h2 className="font-display text-2xl font-bold text-[#f3f5ea] sm:text-3xl">
             Other provinces to explore
@@ -303,9 +303,9 @@ export function DestinationDetailPage({
               <article
                 key={item.slug}
                 onClick={() => onSelectDestination(item.slug)}
-                className="group cursor-pointer overflow-hidden rounded-2xl border border-[#83969e]/25 bg-[#314b45] transition-colors hover:border-[#79aba1]"
+                className="veya-card-dark group cursor-pointer overflow-hidden rounded-2xl border border-[#79aba1]/20 transition-all hover:border-[#79aba1]/65"
               >
-                <div className="aspect-[4/3] overflow-hidden">
+                <div className="relative aspect-[4/3] overflow-hidden">
                   <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.05]">
                     <DestinationMedia
                       src={item.image}

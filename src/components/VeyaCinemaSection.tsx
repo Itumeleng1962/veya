@@ -55,8 +55,8 @@ export function VeyaCinemaSection({ onSelectDestination }: VeyaCinemaSectionProp
   };
 
   return (
-    <section className="border-t border-[#83969e]/25 bg-[#1e302c] py-20 text-[#e2e6cf] sm:py-24">
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+    <section className="veya-band-deep relative overflow-hidden py-20 text-[#e2e6cf] sm:py-24">
+      <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <p className="font-mono-tabular text-xs font-medium tracking-wider text-[#79aba1]">
@@ -81,8 +81,8 @@ export function VeyaCinemaSection({ onSelectDestination }: VeyaCinemaSectionProp
           </button>
         </div>
 
-        <div className="mt-10 overflow-hidden rounded-2xl border border-[#83969e]/25 bg-[#283e39]">
-          <div className="relative aspect-video w-full overflow-hidden bg-[#1e302c]">
+        <div className="mt-10 overflow-hidden rounded-2xl border border-[#79aba1]/20 bg-[#1a2c28] shadow-[0_24px_64px_-20px_rgba(7,19,17,0.8)]">
+          <div className="relative aspect-video w-full overflow-hidden bg-[#132420]">
             <video
               ref={videoRef}
               src={FLAGSHIP_VIDEO_SRC}
@@ -105,7 +105,7 @@ export function VeyaCinemaSection({ onSelectDestination }: VeyaCinemaSectionProp
                   type="button"
                   onClick={toggleFlagshipPlay}
                   aria-label={videoPlaying ? 'Pause film' : 'Play film'}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#83969e]/45 bg-[#283e39]/80 px-3 text-xs font-semibold text-[#e2e6cf] backdrop-blur-md transition-colors hover:border-[#79aba1] hover:text-[#79aba1]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#83969e]/50 bg-[#182c28] px-3 text-xs font-semibold text-[#e2e6cf] transition-colors hover:border-[#79aba1] hover:text-[#79aba1]"
                 >
                   {videoPlaying ? (
                     <Pause className="h-3.5 w-3.5" aria-hidden="true" />
@@ -118,7 +118,7 @@ export function VeyaCinemaSection({ onSelectDestination }: VeyaCinemaSectionProp
                   type="button"
                   onClick={toggleFlagshipMute}
                   aria-label={videoMuted ? 'Unmute video' : 'Mute video'}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#83969e]/45 bg-[#283e39]/80 text-[#e2e6cf] backdrop-blur-md transition-colors hover:border-[#79aba1] hover:text-[#79aba1]"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#83969e]/50 bg-[#182c28] text-[#e2e6cf] transition-colors hover:border-[#79aba1] hover:text-[#79aba1]"
                 >
                   {videoMuted ? (
                     <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
@@ -130,7 +130,7 @@ export function VeyaCinemaSection({ onSelectDestination }: VeyaCinemaSectionProp
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#83969e]/25 bg-[#314b45] px-5 py-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#79aba1]/15 bg-gradient-to-r from-[#243a35] via-[#2a423d] to-[#243a35] px-5 py-4">
             <div className="flex flex-wrap items-center gap-2">
               {VIDEO_CHAPTERS.map((chap) => (
                 <button

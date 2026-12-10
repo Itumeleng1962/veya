@@ -36,9 +36,9 @@ export function Navbar({ currentPath, onNavigatePath }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#83969e]/25 bg-[#283e39]/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-[#79aba1]/20 bg-gradient-to-b from-[#132622] to-[#1d322d]">
       {/* Top Contact Utility Header */}
-      <div className="border-b border-[#83969e]/20 bg-[#1e302c] text-[#e2e6cf]">
+      <div className="border-b border-[#79aba1]/15 bg-[#0e221f] text-[#e2e6cf]">
         <div className="mx-auto flex h-9 max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8">
           <span className="hidden truncate text-[11px] font-medium text-[#e2e6cf]/75 sm:inline">
             Veya Escapes · Return Transport from Johannesburg
@@ -168,7 +168,7 @@ export function Navbar({ currentPath, onNavigatePath }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="border-t border-[#83969e]/25 bg-[#283e39] px-5 pb-6 pt-4 md:hidden"
+            className="border-t border-[#79aba1]/15 bg-gradient-to-b from-[#182c28] to-[#213732] px-5 pb-6 pt-4 md:hidden"
           >
             <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
               {NAV_LINKS.map((item) => (

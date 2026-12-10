@@ -39,7 +39,7 @@ export function HomePage({
       />
 
       {/* Curated 3-Province Editorial Preview on Outer Space */}
-      <section className="border-t border-[#83969e]/25 bg-[#283e39] py-20 text-[#e2e6cf] sm:py-24">
+      <section className="veya-band-dark py-20 text-[#e2e6cf] sm:py-24">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
@@ -78,9 +78,9 @@ export function HomePage({
                 }}
                 whileHover={{ y: -4 }}
                 onClick={() => onNavigatePath(`/destinations/${dest.slug}`)}
-                className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#83969e]/25 bg-[#314b45] transition-colors hover:border-[#79aba1]"
+                className="veya-card-dark group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#79aba1]/20 transition-all hover:border-[#79aba1]/65"
               >
-                <div className="aspect-[4/3] w-full overflow-hidden">
+                <div className="relative aspect-[4/3] w-full overflow-hidden">
                   <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.05]">
                     <DestinationMedia
                       src={dest.image}
@@ -119,8 +119,10 @@ export function HomePage({
         </div>
       </section>
 
+      <div className="veya-seam-dark-to-cream h-14 sm:h-20" aria-hidden="true" />
+
       {/* Split Editorial Preview on Kidnapper */}
-      <section className="bg-[#e2e6cf] py-20 text-[#283e39] sm:py-24">
+      <section className="veya-band-cream py-16 text-[#253b36] sm:py-24">
         <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-8 px-5 sm:px-8 lg:grid-cols-2">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -128,7 +130,7 @@ export function HomePage({
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             onClick={() => onNavigatePath('/routes')}
-            className="group cursor-pointer overflow-hidden rounded-2xl border border-[#83969e]/35 bg-[#f4f6ec] shadow-sm transition-colors hover:border-[#283e39]"
+            className="veya-card-cream group cursor-pointer overflow-hidden rounded-2xl border border-[#283e39]/12 transition-all hover:border-[#283e39]/35"
           >
             <div className="relative aspect-[16/9] w-full overflow-hidden">
               <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]">
@@ -138,21 +140,20 @@ export function HomePage({
                   className="h-full w-full"
                 />
               </div>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#f4f6ec] via-transparent to-transparent" />
             </div>
             <div className="p-7">
-              <div className="flex items-center gap-2 font-mono-tabular text-xs font-semibold text-[#283e39]">
-                <MapPin className="h-3.5 w-3.5 text-[#79aba1]" aria-hidden="true" />
+              <div className="flex items-center gap-2 font-mono-tabular text-xs font-semibold text-[#2c584f]">
+                <MapPin className="h-3.5 w-3.5 text-[#5b8f84]" aria-hidden="true" />
                 <span>LIVE ROAD ROUTES</span>
               </div>
-              <h3 className="mt-2 font-display text-2xl font-bold text-[#283e39]">
+              <h3 className="mt-2 font-display text-2xl font-bold text-[#253b36]">
                 Trace real driving routes from Johannesburg
               </h3>
-              <p className="mt-2 text-sm text-[#4a5b58]">
+              <p className="mt-2 text-sm text-[#425551]">
                 Inspect road distances, live highway routes and departure logistics across
                 every province.
               </p>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#283e39] underline decoration-[#79aba1] decoration-2 underline-offset-4">
+              <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#253b36] underline decoration-[#79aba1] decoration-2 underline-offset-4">
                 <span>Open Interactive Route Map</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </span>
@@ -165,7 +166,7 @@ export function HomePage({
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             onClick={() => onNavigatePath('/about')}
-            className="group cursor-pointer overflow-hidden rounded-2xl border border-[#83969e]/35 bg-[#f4f6ec] shadow-sm transition-colors hover:border-[#283e39]"
+            className="veya-card-cream group cursor-pointer overflow-hidden rounded-2xl border border-[#283e39]/12 transition-all hover:border-[#283e39]/35"
           >
             <div className="relative aspect-[16/9] w-full overflow-hidden">
               <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]">
@@ -175,21 +176,20 @@ export function HomePage({
                   className="h-full w-full"
                 />
               </div>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#f4f6ec] via-transparent to-transparent" />
             </div>
             <div className="p-7">
-              <div className="flex items-center gap-2 font-mono-tabular text-xs font-semibold text-[#283e39]">
-                <Compass className="h-3.5 w-3.5 text-[#79aba1]" aria-hidden="true" />
+              <div className="flex items-center gap-2 font-mono-tabular text-xs font-semibold text-[#2c584f]">
+                <Compass className="h-3.5 w-3.5 text-[#5b8f84]" aria-hidden="true" />
                 <span>ABOUT VEYA ESCAPES</span>
               </div>
-              <h3 className="mt-2 font-display text-2xl font-bold text-[#283e39]">
+              <h3 className="mt-2 font-display text-2xl font-bold text-[#253b36]">
                 Stays and return transport in one simple plan
               </h3>
-              <p className="mt-2 text-sm text-[#4a5b58]">
+              <p className="mt-2 text-sm text-[#425551]">
                 See what is included, how written quotes work, and why we bundle return
                 road transport from Johannesburg.
               </p>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#283e39] underline decoration-[#79aba1] decoration-2 underline-offset-4">
+              <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#253b36] underline decoration-[#79aba1] decoration-2 underline-offset-4">
                 <span>Read Our Approach</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </span>
@@ -197,6 +197,8 @@ export function HomePage({
           </motion.div>
         </div>
       </section>
+
+      <div className="veya-seam-cream-to-deep h-14 sm:h-20" aria-hidden="true" />
     </div>
   );
 }

@@ -42,7 +42,7 @@ export function EditorialPreloader({ onComplete }: EditorialPreloaderProps) {
             y: '-100%',
             transition: { duration: 0.78, ease: [0.16, 1, 0.3, 1] },
           }}
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-[#283e39] px-6 py-8 text-[#e2e6cf] sm:px-10 sm:py-10"
+          className="fixed inset-0 z-50 flex flex-col justify-between bg-[radial-gradient(circle_at_50%_42%,rgba(121,171,161,0.12),transparent_62%),linear-gradient(180deg,#0d221f_0%,#172c28_55%,#203430_100%)] px-6 py-8 text-[#e2e6cf] sm:px-10 sm:py-10"
         >
           <div className="flex items-center justify-between text-xs text-[#e2e6cf]/70">
             <span className="font-mono-tabular tracking-wider">

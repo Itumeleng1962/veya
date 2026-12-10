@@ -148,7 +148,7 @@ export function HeroSection({
     <section
       id="showcase"
       ref={stageRef}
-      className="relative flex min-h-[calc(100vh-6.75rem)] flex-col justify-between overflow-visible bg-[#283e39]"
+      className="relative flex min-h-[calc(100vh-6.75rem)] flex-col justify-between overflow-visible bg-[#162925]"
     >
       {/* Full-Bleed Crossfading Photographic Backdrop */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -176,13 +176,13 @@ export function HeroSection({
           </AnimatePresence>
         </motion.div>
 
-        {/* Measured Outer Space Contrast Scrims */}
+        {/* Light Edge Scrims for Text Contrast — keeps photography crisp and clear */}
         <div
-          className="absolute inset-0 bg-gradient-to-b from-[#283e39]/85 via-[#283e39]/60 to-[#283e39]"
+          className="absolute inset-0 bg-gradient-to-b from-[#0d221f]/50 via-transparent to-[#162925]/70"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#1e302c]/90 via-[#283e39]/55 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-[#0d221f]/55 via-[#0d221f]/20 to-transparent"
           aria-hidden="true"
         />
       </div>
@@ -210,7 +210,7 @@ export function HeroSection({
               initial={{ y: '100%', opacity: 0 }}
               animate={ready ? { y: 0, opacity: 1 } : {}}
               transition={{ duration: 0.72, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-[clamp(2.35rem,5.4vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-[#f3f5ea]"
+              className="font-display text-[clamp(2.35rem,5.4vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-[#f3f5ea] drop-shadow-[0_2px_14px_rgba(7,19,17,0.7)]"
             >
               Accommodations in {headingPlace}
             </motion.h1>
@@ -220,7 +220,7 @@ export function HeroSection({
             initial={{ opacity: 0, y: 14 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-4 max-w-2xl text-base leading-relaxed text-[#e2e6cf] sm:text-xl"
+            className="mt-4 max-w-2xl text-base leading-relaxed text-[#f3f5ea] drop-shadow-[0_1px_10px_rgba(7,19,17,0.75)] sm:text-xl"
           >
             Find the accommodations that appeal to you the most
           </motion.p>
@@ -233,12 +233,12 @@ export function HeroSection({
           initial={{ opacity: 0, y: 16 }}
           animate={ready ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mt-8 rounded-xl border-2 border-[#79aba1] bg-[#79aba1] p-1 shadow-xl"
+          className="relative mt-8 rounded-2xl border border-[#79aba1]/60 bg-[#152925] p-1.5 shadow-[0_24px_60px_-15px_rgba(7,19,17,0.75)]"
         >
           <div className="grid grid-cols-1 gap-1 lg:grid-cols-12">
             {/* Field 1: Destination */}
             <div className="relative lg:col-span-4">
-              <div className="flex h-full min-h-[62px] items-center gap-3 rounded-lg bg-[#f4f6ec] px-4 py-2.5 text-[#283e39] transition-colors focus-within:bg-white">
+              <div className="flex h-full min-h-[62px] items-center gap-3 rounded-xl bg-[#f5f7ee]/95 px-4 py-2.5 text-[#253b36] transition-colors focus-within:bg-[#fafbf6]">
                 <MapPin
                   className="h-5 w-5 shrink-0 text-[#283e39]"
                   aria-hidden="true"
@@ -339,7 +339,7 @@ export function HeroSection({
                 onClick={() =>
                   setOpenPanel((prev) => (prev === 'dates' ? null : 'dates'))
                 }
-                className="flex h-full min-h-[62px] w-full items-center gap-3 rounded-lg bg-[#f4f6ec] px-4 py-2.5 text-left text-[#283e39] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-[#283e39]"
+                className="flex h-full min-h-[62px] w-full items-center gap-3 rounded-xl bg-[#f5f7ee]/95 px-4 py-2.5 text-left text-[#253b36] transition-colors hover:bg-[#fafbf6] focus-visible:outline-2 focus-visible:outline-[#283e39]"
               >
                 <Calendar
                   className="h-5 w-5 shrink-0 text-[#283e39]"
@@ -455,7 +455,7 @@ export function HeroSection({
                 onClick={() =>
                   setOpenPanel((prev) => (prev === 'occupancy' ? null : 'occupancy'))
                 }
-                className="flex h-full min-h-[62px] w-full items-center justify-between gap-2 rounded-lg bg-[#f4f6ec] px-4 py-2.5 text-left text-[#283e39] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-[#283e39]"
+                className="flex h-full min-h-[62px] w-full items-center justify-between gap-2 rounded-xl bg-[#f5f7ee]/95 px-4 py-2.5 text-left text-[#253b36] transition-colors hover:bg-[#fafbf6] focus-visible:outline-2 focus-visible:outline-[#283e39]"
               >
                 <div className="flex min-w-0 items-center gap-3">
                   <Users
@@ -592,7 +592,7 @@ export function HeroSection({
             <div className="lg:col-span-2">
               <button
                 type="submit"
-                className="flex h-full min-h-[62px] w-full items-center justify-center gap-2 rounded-lg bg-[#283e39] px-5 py-3 text-sm font-bold text-[#e2e6cf] whitespace-nowrap transition-colors hover:bg-[#1e302c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#283e39]"
+                className="flex h-full min-h-[62px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-[#2b443e] to-[#192d29] px-5 py-3 text-sm font-bold text-[#e2e6cf] whitespace-nowrap transition-all hover:from-[#325049] hover:to-[#203833] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79aba1]"
               >
                 <Search className="h-4 w-4 text-[#79aba1]" aria-hidden="true" />
                 <span>Search</span>
@@ -620,7 +620,7 @@ export function HeroSection({
           <button
             type="button"
             onClick={() => onSelectDestination(current)}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#83969e]/45 bg-[#283e39]/75 px-5 py-2.5 text-sm font-semibold text-[#e2e6cf] whitespace-nowrap backdrop-blur-md transition-colors hover:border-[#79aba1] hover:bg-[#314b45]"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#83969e]/50 bg-[#182c28] px-5 py-2.5 text-sm font-semibold text-[#e2e6cf] whitespace-nowrap transition-colors hover:border-[#79aba1] hover:bg-[#253b36]"
           >
             <span>
               Inspect {current.place} · {formatRands(current.price)}

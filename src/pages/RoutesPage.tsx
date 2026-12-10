@@ -43,10 +43,10 @@ export function RoutesPage({
   const [selectedDest, setSelectedDest] = useState<Destination>(DESTINATIONS[0]);
 
   return (
-    <div className="min-h-screen bg-[#283e39] text-[#e2e6cf]">
+    <div className="min-h-screen bg-[#162925] text-[#e2e6cf]">
       {/* Page Intro Banner */}
-      <section className="relative overflow-hidden border-b border-[#83969e]/25 bg-[#283e39] py-16 text-[#e2e6cf] sm:py-24">
-        <div className="pointer-events-none absolute inset-0 opacity-40">
+      <section className="relative overflow-hidden bg-[#243a35] py-16 text-[#e2e6cf] sm:py-24">
+        <div className="pointer-events-none absolute inset-0">
           <DestinationMedia
             src={EDITORIAL_IMAGES.coastalDrive}
             alt="South African scenic highway"
@@ -55,7 +55,11 @@ export function RoutesPage({
           />
         </div>
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#283e39]/85 via-[#283e39]/75 to-[#283e39]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0d221f]/75 via-[#0d221f]/35 to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#243a35] to-transparent"
           aria-hidden="true"
         />
 
@@ -74,7 +78,7 @@ export function RoutesPage({
       </section>
 
       {/* Interactive Real Google Map Explorer */}
-      <section className="py-14 sm:py-20">
+      <section className="veya-band-dark py-14 sm:py-20">
         <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-8 px-5 sm:px-8 lg:grid-cols-12">
           {/* Left Selectable Route List */}
           <div className="space-y-2.5 lg:col-span-4">
@@ -91,8 +95,8 @@ export function RoutesPage({
                     onClick={() => setSelectedDest(dest)}
                     className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left transition-colors ${
                       isActive
-                        ? 'border-[#79aba1] bg-[#79aba1] text-[#182824]'
-                        : 'border-[#83969e]/25 bg-[#314b45] text-[#e2e6cf] hover:border-[#79aba1]/65'
+                        ? 'border-[#79aba1] bg-[#79aba1] text-[#182824] shadow-[0_8px_24px_-10px_rgba(121,171,161,0.65)]'
+                        : 'veya-card-dark border-[#79aba1]/20 text-[#e2e6cf] hover:border-[#79aba1]/60'
                     }`}
                   >
                     <div>
@@ -136,14 +140,16 @@ export function RoutesPage({
         </div>
       </section>
 
+      <div className="veya-seam-dark-to-cream h-14 sm:h-20" aria-hidden="true" />
+
       {/* 3-Step Process on Kidnapper */}
-      <section className="border-t border-[#83969e]/30 bg-[#e2e6cf] py-16 text-[#283e39] sm:py-24">
+      <section className="veya-band-cream py-16 text-[#253b36] sm:py-24">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
           <div className="max-w-2xl">
             <p className="font-mono-tabular text-xs font-medium tracking-wider text-[#2c584f]">
               THREE SIMPLE STEPS
             </p>
-            <h2 className="mt-3 font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#283e39]">
+            <h2 className="mt-3 font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#253b36]">
               Accommodation and return transport, unified.
             </h2>
           </div>
@@ -160,15 +166,15 @@ export function RoutesPage({
                   delay: idx * 0.08,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="rounded-2xl border border-[#83969e]/35 bg-[#f4f6ec] p-7 shadow-sm"
+                className="veya-card-cream rounded-2xl border border-[#283e39]/12 p-7"
               >
                 <span className="font-mono-tabular text-sm font-semibold text-[#2c584f]">
                   {step.number}.
                 </span>
-                <h3 className="mt-3 font-display text-xl font-semibold text-[#283e39]">
+                <h3 className="mt-3 font-display text-xl font-semibold text-[#253b36]">
                   {step.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#4a5b58]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#425551]">
                   {step.detail}
                 </p>
               </motion.div>
@@ -179,7 +185,7 @@ export function RoutesPage({
             <button
               type="button"
               onClick={onStartEnquiry}
-              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#283e39] px-6 py-3 text-sm font-bold text-[#e2e6cf] transition-colors hover:bg-[#1e302c]"
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#253b36] px-6 py-3 text-sm font-bold text-[#e2e6cf] transition-colors hover:bg-[#182b27]"
             >
               <span>Plan Your Departure</span>
               <ArrowUpRight className="h-4 w-4 text-[#79aba1]" aria-hidden="true" />
@@ -187,6 +193,8 @@ export function RoutesPage({
           </div>
         </div>
       </section>
+
+      <div className="veya-seam-cream-to-deep h-14 sm:h-20" aria-hidden="true" />
     </div>
   );
 }

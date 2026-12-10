@@ -20,10 +20,10 @@ export function FaqsPage({ onNavigatePath }: FaqsPageProps) {
       : FAQS.filter((item) => item.topic === activeTopic);
 
   return (
-    <div className="min-h-screen bg-[#e2e6cf] text-[#283e39]">
+    <div className="min-h-screen bg-[#162925] text-[#253b36]">
       {/* Outer Space Header Band */}
-      <section className="relative overflow-hidden border-b border-[#83969e]/25 bg-[#283e39] py-16 text-[#e2e6cf] sm:py-24">
-        <div className="pointer-events-none absolute inset-0 opacity-35">
+      <section className="relative overflow-hidden bg-[#203430] py-16 text-[#e2e6cf] sm:py-24">
+        <div className="pointer-events-none absolute inset-0">
           <DestinationMedia
             src={EDITORIAL_IMAGES.lodgeVeranda}
             alt="South African escape lodge lounge"
@@ -32,7 +32,11 @@ export function FaqsPage({ onNavigatePath }: FaqsPageProps) {
           />
         </div>
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#283e39]/85 via-[#283e39]/80 to-[#283e39]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0d221f]/75 via-[#0d221f]/35 to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#203430] to-transparent"
           aria-hidden="true"
         />
 
@@ -50,8 +54,10 @@ export function FaqsPage({ onNavigatePath }: FaqsPageProps) {
         </div>
       </section>
 
+      <div className="veya-seam-dark-to-cream h-14 sm:h-20" aria-hidden="true" />
+
       {/* Filterable Accordion Section */}
-      <section className="py-16 sm:py-24">
+      <section className="veya-band-cream py-16 sm:py-24">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
@@ -96,7 +102,7 @@ export function FaqsPage({ onNavigatePath }: FaqsPageProps) {
                 })}
               </div>
 
-              <div className="mt-8 rounded-2xl border border-[#83969e]/35 bg-[#f4f6ec] p-6 shadow-sm">
+              <div className="veya-card-cream mt-8 rounded-2xl border border-[#283e39]/12 p-6">
                 <h3 className="font-display text-lg font-semibold text-[#283e39]">
                   Ready to check dates?
                 </h3>
@@ -174,6 +180,8 @@ export function FaqsPage({ onNavigatePath }: FaqsPageProps) {
           </div>
         </div>
       </section>
+
+      <div className="veya-seam-cream-to-deep h-14 sm:h-20" aria-hidden="true" />
     </div>
   );
 }

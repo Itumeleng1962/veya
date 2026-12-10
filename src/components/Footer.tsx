@@ -7,7 +7,7 @@ interface FooterProps {
 
 export function Footer({ onNavigatePath, onQuickFilterProvince }: FooterProps) {
   return (
-    <footer className="border-t border-[#83969e]/25 bg-[#1e302c] py-16 text-[#e2e6cf]">
+    <footer className="relative border-t border-[#79aba1]/15 bg-[radial-gradient(ellipse_80%_60%_at_20%_0%,rgba(121,171,161,0.09),transparent_65%),linear-gradient(180deg,#132420_0%,#0f1f1c_100%)] py-16 text-[#e2e6cf]">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-10 border-b border-[#83969e]/25 pb-12 lg:grid-cols-12">
           <div className="lg:col-span-5">

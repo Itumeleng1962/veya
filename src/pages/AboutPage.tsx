@@ -27,10 +27,10 @@ const PILLARS = [
 
 export function AboutPage({ onNavigatePath }: AboutPageProps) {
   return (
-    <div className="min-h-screen bg-[#283e39] text-[#e2e6cf]">
+    <div className="min-h-screen bg-[#162925] text-[#e2e6cf]">
       {/* Dedicated Photographic Page Hero */}
-      <section className="relative overflow-hidden border-b border-[#83969e]/25 bg-[#283e39] py-16 text-[#e2e6cf] sm:py-24">
-        <div className="pointer-events-none absolute inset-0 opacity-40">
+      <section className="relative overflow-hidden bg-[#203430] py-16 text-[#e2e6cf] sm:py-24">
+        <div className="pointer-events-none absolute inset-0">
           <DestinationMedia
             src={EDITORIAL_IMAGES.lodgeVeranda}
             alt="Boutique South African lodge veranda overlooking bushveld"
@@ -39,7 +39,11 @@ export function AboutPage({ onNavigatePath }: AboutPageProps) {
           />
         </div>
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#283e39]/85 via-[#283e39]/75 to-[#283e39]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0d221f]/75 via-[#0d221f]/35 to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#203430] to-transparent"
           aria-hidden="true"
         />
 
@@ -58,8 +62,10 @@ export function AboutPage({ onNavigatePath }: AboutPageProps) {
         </div>
       </section>
 
+      <div className="veya-seam-dark-to-cream h-14 sm:h-20" aria-hidden="true" />
+
       {/* Editorial Inclusions Band */}
-      <section className="bg-[#e2e6cf] py-20 text-[#283e39] sm:py-24">
+      <section className="veya-band-cream py-16 text-[#253b36] sm:py-24">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <motion.div
@@ -71,10 +77,10 @@ export function AboutPage({ onNavigatePath }: AboutPageProps) {
               <p className="font-mono-tabular text-xs font-medium tracking-wider text-[#2c584f]">
                 THE VEYA STANDARD
               </p>
-              <h2 className="mt-3 font-display text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#283e39]">
+              <h2 className="mt-3 font-display text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#253b36]">
                 Transparent packages, zero guesswork.
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-[#4a5b58]">
+              <p className="mt-5 text-base leading-relaxed text-[#425551]">
                 Rather than forcing travellers to juggle separate car hire, transfers, and
                 room bookings, every getaway concept presents a unified baseline—while
                 leaving guided excursions and dining completely open to your taste.
@@ -87,11 +93,11 @@ export function AboutPage({ onNavigatePath }: AboutPageProps) {
               transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7"
             >
-              <div className="rounded-2xl border border-[#83969e]/35 bg-[#f4f6ec] p-7 shadow-sm">
-                <h3 className="font-display text-lg font-semibold text-[#283e39]">
+              <div className="veya-card-cream rounded-2xl border border-[#283e39]/12 p-7">
+                <h3 className="font-display text-lg font-semibold text-[#253b36]">
                   Included in every estimate
                 </h3>
-                <ul className="mt-5 space-y-3 text-sm text-[#4a5b58]">
+                <ul className="mt-5 space-y-3 text-sm text-[#425551]">
                   {[
                     '3, 4, or 5 nights arranged accommodation',
                     'Free return road transport from Johannesburg',
@@ -109,11 +115,11 @@ export function AboutPage({ onNavigatePath }: AboutPageProps) {
                 </ul>
               </div>
 
-              <div className="rounded-2xl border border-[#83969e]/35 bg-[#d5dac0] p-7">
-                <h3 className="font-display text-lg font-semibold text-[#283e39]">
+              <div className="rounded-2xl border border-[#283e39]/12 bg-gradient-to-br from-[#dce3cf]/90 to-[#cfd8c5]/90 p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]">
+                <h3 className="font-display text-lg font-semibold text-[#253b36]">
                   Confirmed prior to booking
                 </h3>
-                <ul className="mt-5 space-y-3 text-sm text-[#4a5b58]">
+                <ul className="mt-5 space-y-3 text-sm text-[#425551]">
                   <li>
                     Displayed figures are indicative planning rates subject to dates,
                     group size, and property availability.
@@ -133,8 +139,10 @@ export function AboutPage({ onNavigatePath }: AboutPageProps) {
         </div>
       </section>
 
+      <div className="veya-seam-cream-to-deep h-14 sm:h-20" aria-hidden="true" />
+
       {/* Three Operational Pillars on Outer Space */}
-      <section className="border-t border-[#83969e]/25 bg-[#283e39] py-20 text-[#e2e6cf]">
+      <section className="veya-band-deep py-20 text-[#e2e6cf]">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {PILLARS.map((pillar, idx) => {
@@ -146,7 +154,7 @@ export function AboutPage({ onNavigatePath }: AboutPageProps) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-60px' }}
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
-                  className="rounded-2xl border border-[#83969e]/25 bg-[#314b45] p-7"
+                  className="veya-card-dark rounded-2xl border border-[#79aba1]/20 p-7"
                 >
                   <Icon className="h-5 w-5 text-[#79aba1]" aria-hidden="true" />
                   <h3 className="mt-4 font-display text-xl font-semibold text-[#f3f5ea]">
