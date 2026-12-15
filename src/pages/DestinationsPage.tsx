@@ -6,12 +6,16 @@ import {
   EDITORIAL_IMAGES,
   formatRands,
   type DestinationCategory,
+  type ExperienceGroup,
+  type TravelStyleGroup,
 } from '../data/destinations';
 import { DestinationMedia } from '../components/DestinationMedia';
 import type { HeroSearchCriteria } from '../components/HeroSection';
 
 interface DestinationsPageProps {
   initialProvince?: string;
+  initialExperience?: ExperienceGroup | '';
+  initialStyle?: TravelStyleGroup | '';
   searchCriteria?: HeroSearchCriteria | null;
   onClearSearch?: () => void;
   onSelectDestination: (slug: string) => void;
@@ -39,12 +43,16 @@ function getBentoSpan(index: number, total: number): string {
 
 export function DestinationsPage({
   initialProvince = '',
+  initialExperience = '',
+  initialStyle = '',
   searchCriteria = null,
   onClearSearch,
   onSelectDestination,
 }: DestinationsPageProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [filterProvince, setFilterProvince] = useState<string>(initialProvince);
+  const [filterExperience, setFilterExperience] = useState<string>(initialExperience);
+  const [filterStyle, setFilterStyle] = useState<string>(initialStyle);
   const [filterNights, setFilterNights] = useState<string>('');
   const [filterBudget, setFilterBudget] = useState<string>('');
   const [queryText, setQueryText] = useState<string>(searchCriteria?.query ?? '');
@@ -53,9 +61,11 @@ export function DestinationsPage({
   useEffect(() => {
     setSelectedCategory('All');
     setFilterProvince(initialProvince);
+    setFilterExperience(initialExperience);
+    setFilterStyle(initialStyle);
     setFilterNights('');
     setFilterBudget('');
-  }, [initialProvince]);
+  }, [initialProvince, initialExperience, initialStyle]);
 
   useEffect(() => {
     setQueryText(searchCriteria?.query ?? '');
@@ -64,6 +74,9 @@ export function DestinationsPage({
   const filtered = DESTINATIONS.filter((item) => {
     if (selectedCategory !== 'All' && item.category !== selectedCategory) return false;
     if (filterProvince && item.province !== filterProvince) return false;
+    if (filterExperience && item.experienceGroup !== filterExperience) return false;
+    if (filterStyle && !item.travelStyles.includes(filterStyle as TravelStyleGroup))
+      return false;
     if (filterNights && item.nights !== Number(filterNights)) return false;
     if (filterBudget && item.price > Number(filterBudget)) return false;
     if (queryText.trim()) {
@@ -72,6 +85,7 @@ export function DestinationsPage({
         item.place.toLowerCase().includes(q) ||
         item.province.toLowerCase().includes(q) ||
         item.name.toLowerCase().includes(q) ||
+        item.propertyType.toLowerCase().includes(q) ||
         item.distanceLabel.toLowerCase().includes(q);
       if (!matches) return false;
     }
@@ -81,6 +95,8 @@ export function DestinationsPage({
   const hasActiveFilters =
     selectedCategory !== 'All' ||
     Boolean(filterProvince) ||
+    Boolean(filterExperience) ||
+    Boolean(filterStyle) ||
     Boolean(filterNights) ||
     Boolean(filterBudget) ||
     Boolean(queryText.trim());
@@ -88,6 +104,8 @@ export function DestinationsPage({
   const clearAll = () => {
     setSelectedCategory('All');
     setFilterProvince('');
+    setFilterExperience('');
+    setFilterStyle('');
     setFilterNights('');
     setFilterBudget('');
     setQueryText('');
@@ -221,9 +239,21 @@ export function DestinationsPage({
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <span className="font-mono-tabular text-xs text-[#B6CEA9]">
-                Showing {filtered.length} of {DESTINATIONS.length} escapes
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono-tabular text-xs text-[#B6CEA9]">
+                  Showing {filtered.length} of {DESTINATIONS.length} escapes
+                </span>
+                {filterExperience && (
+                  <span className="rounded-full bg-[#C4E057] px-2.5 py-0.5 font-mono-tabular text-[11px] font-bold text-[#0A1B03]">
+                    {filterExperience}
+                  </span>
+                )}
+                {filterStyle && (
+                  <span className="rounded-full bg-[#E1FAD6] px-2.5 py-0.5 font-mono-tabular text-[11px] font-bold text-[#0A1B03]">
+                    {filterStyle}
+                  </span>
+                )}
+              </div>
 
               <div className="flex flex-wrap items-center gap-3">
                 <div className="relative">
@@ -363,21 +393,40 @@ export function DestinationsPage({
 
                         <div className="flex flex-1 flex-col justify-between p-6">
                           <div>
-                            <div className="flex flex-wrap items-center gap-2 font-mono-tabular text-xs text-[#C4E057]">
-                              <span>{item.province}</span>
-                              <span aria-hidden="true">·</span>
-                              <span>{item.nights} nights</span>
-                              <span aria-hidden="true">·</span>
-                              <span className="text-[#B6CEA9]">{item.tag}</span>
+                            <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tabular text-xs text-[#C4E057]">
+                              <span>
+                                {item.province} · {item.nights} nights · {item.tag}
+                              </span>
+                              <span>★ {item.rating.toFixed(1)}</span>
                             </div>
 
                             <h2 className="mt-2.5 font-display text-2xl font-semibold tracking-tight text-white transition-colors group-hover:text-[#C4E057]">
                               {item.name}
                             </h2>
 
+                            <p className="mt-1 text-xs font-medium text-[#B6CEA9]">
+                              {item.propertyType}
+                            </p>
+
                             <p className="mt-2 text-sm leading-relaxed text-[#E1FAD6]/85">
                               {item.subtitle}
                             </p>
+
+                            <div className="mt-3 flex flex-wrap gap-1.5">
+                              {item.facilities.slice(0, 3).map((fac) => (
+                                <span
+                                  key={fac}
+                                  className="rounded-md border border-[#E1FAD6]/15 bg-[#0A1B03] px-2 py-0.5 text-[10px] text-[#E1FAD6]/85"
+                                >
+                                  {fac}
+                                </span>
+                              ))}
+                              {item.promoTag && (
+                                <span className="rounded-md bg-[#E1FAD6] px-2 py-0.5 text-[10px] font-bold text-[#0A1B03]">
+                                  {item.promoTag}
+                                </span>
+                              )}
+                            </div>
                           </div>
 
                           <div className="mt-6 flex items-end justify-between border-t border-[#E1FAD6]/15 pt-4">

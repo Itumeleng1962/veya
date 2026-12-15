@@ -6,6 +6,47 @@ export type DestinationCategory =
   | 'Coast & beaches'
   | 'Wild landscapes';
 
+export type ExperienceGroup =
+  | 'Romantic escapes'
+  | 'Bush & safari'
+  | 'Coastal retreats'
+  | 'Nature retreats';
+
+export type TravelStyleGroup =
+  | 'Romantic Getaways'
+  | 'Family Holidays'
+  | 'Luxury & Safari'
+  | 'Group Getaways';
+
+export interface AvailabilitySlot {
+  date: string;
+  spotsLeft: number;
+  status: 'Open' | 'Limited' | 'Waitlist';
+}
+
+export interface CustomerReview {
+  id: string;
+  author: string;
+  city: string;
+  destinationSlug: string;
+  destinationName: string;
+  rating: number;
+  tripType: string;
+  dateLabel: string;
+  quote: string;
+}
+
+export interface SeasonalPromotion {
+  id: string;
+  badge: string;
+  title: string;
+  description: string;
+  code: string;
+  discountLabel: string;
+  destinationSlug: string;
+  validUntil: string;
+}
+
 export interface Destination {
   slug: string;
   name: string;
@@ -15,6 +56,15 @@ export interface Destination {
   price: number;
   tag: string;
   category: DestinationCategory;
+  experienceGroup: ExperienceGroup;
+  travelStyles: TravelStyleGroup[];
+  propertyType: string;
+  facilities: string[];
+  rating: number;
+  reviewCount: number;
+  promoTag?: string;
+  promoSavings?: number;
+  availableDepartures: AvailabilitySlot[];
   kicker: string;
   subtitle: string;
   description: string;
@@ -45,6 +95,157 @@ export const EDITORIAL_IMAGES = {
   lodgeVeranda: '/src/assets/images/boutique-safari-lodge-interior.jpg',
 };
 
+export const EXPERIENCE_CARDS: {
+  title: ExperienceGroup;
+  categoryFilter: DestinationCategory;
+  subtitle: string;
+  image: string;
+}[] = [
+  {
+    title: 'Romantic escapes',
+    categoryFilter: 'Spa & relaxation',
+    subtitle: 'Private decks, mineral springs and unhurried sunsets',
+    image: '/src/assets/images/bela-bela-waterberg-lodge.jpg',
+  },
+  {
+    title: 'Bush & safari',
+    categoryFilter: 'Bush & wildlife',
+    subtitle: 'Lantern-lit bomas, big-five reserves and bushveld calm',
+    image: '/src/assets/images/dinokeng-bush-escape.jpg',
+  },
+  {
+    title: 'Coastal retreats',
+    categoryFilter: 'Coast & beaches',
+    subtitle: 'Atlantic cliffs, Garden Route lagoons and ocean air',
+    image: '/src/assets/images/knysna-coast.jpg',
+  },
+  {
+    title: 'Nature retreats',
+    categoryFilter: 'Mountains & nature',
+    subtitle: 'Basalt peaks, waterfall canyons and mountain villages',
+    image: '/src/assets/images/drakensberg-mountain-stay.jpg',
+  },
+];
+
+export const TRAVEL_STYLE_CARDS: {
+  title: TravelStyleGroup;
+  description: string;
+  image: string;
+  suggestedSlug: string;
+}[] = [
+  {
+    title: 'Romantic Getaways',
+    description: 'Couples, anniversaries, honeymoon packages and private escapes.',
+    image: '/src/assets/images/hartbeespoort-dam-sunset.jpg',
+    suggestedSlug: 'hartbeespoort',
+  },
+  {
+    title: 'Family Holidays',
+    description: 'Family-friendly accommodation, activities and holiday packages.',
+    image: '/src/assets/images/drakensberg-mountain-stay.jpg',
+    suggestedSlug: 'drakensberg',
+  },
+  {
+    title: 'Luxury & Safari',
+    description: 'Premium lodges, wildlife experiences and luxury stays.',
+    image: '/src/assets/images/boutique-safari-lodge-interior.jpg',
+    suggestedSlug: 'dinokeng',
+  },
+  {
+    title: 'Group Getaways',
+    description: "Friends' trips, birthday celebrations and group bookings.",
+    image: '/src/assets/images/jeffreys-bay-coast.jpg',
+    suggestedSlug: 'jeffreys-bay',
+  },
+];
+
+export const SEASONAL_PROMOTIONS: SeasonalPromotion[] = [
+  {
+    id: 'promo-early-bird',
+    badge: 'EARLY-BIRD OFFER',
+    title: 'Save R650 pp on 5-Night Garden Route Escapes',
+    description:
+      'Includes boutique waterfront accommodation in Knysna plus free return road transport from Johannesburg.',
+    code: 'VEYAGARDEN',
+    discountLabel: 'R650 OFF PP',
+    destinationSlug: 'knysna',
+    validUntil: '31 Jan 2027',
+  },
+  {
+    id: 'promo-group-4',
+    badge: 'GROUP & FAMILY SPECIAL',
+    title: '4+ Travellers: Complimentary Panorama Viewpoint Transfers',
+    description:
+      'Book four or more guests on our 4-night Mpumalanga highlands trip and enjoy included canyon stops.',
+    code: 'VEYAPANORAMA',
+    discountLabel: 'GROUP PERK',
+    destinationSlug: 'graskop',
+    validUntil: '28 Feb 2027',
+  },
+  {
+    id: 'promo-bush-reset',
+    badge: 'WEEKEND RESET',
+    title: '3-Night Dinokeng Bushveld Break from R3,790 pp',
+    description:
+      'Short drive from Johannesburg with lantern-lit lodge stays and zero separate shuttle fees.',
+    code: 'VEYABUSH',
+    discountLabel: 'FROM R3,790',
+    destinationSlug: 'dinokeng',
+    validUntil: '15 Mar 2027',
+  },
+];
+
+export const CUSTOMER_REVIEWS: CustomerReview[] = [
+  {
+    id: 'rev-1',
+    author: 'Thabo & Naledi M.',
+    city: 'Rosebank, Johannesburg',
+    destinationSlug: 'knysna',
+    destinationName: 'Knysna Garden Route Escape',
+    rating: 5,
+    tripType: 'Couples getaway · 5 nights',
+    dateLabel: 'November 2026',
+    quote:
+      'Having the return transport from Rosebank bundled into one clear quote took all the stress out of planning. The lagoon stay was spotless and every pickup time ran on schedule.',
+  },
+  {
+    id: 'rev-2',
+    author: 'Lindiwe Ndlovu',
+    city: 'Midrand, Gauteng',
+    destinationSlug: 'drakensberg',
+    destinationName: 'Drakensberg Mountain Stay',
+    rating: 5,
+    tripType: 'Family holiday · 4 nights',
+    dateLabel: 'October 2026',
+    quote:
+      'Travelling with kids is usually chaotic, but Veya arranged interleading rooms, confirmed our Halaal meal notes in writing, and picked us up right in Midrand.',
+  },
+  {
+    id: 'rev-3',
+    author: 'Kagiso & Friends (6)',
+    city: 'Sandton, Johannesburg',
+    destinationSlug: 'graskop',
+    destinationName: 'Panorama Route Escape',
+    rating: 5,
+    tripType: 'Group trip · 4 nights',
+    dateLabel: 'December 2026',
+    quote:
+      'Our whole crew rode together in a spacious shuttle without splitting cars or paying hidden transfer surcharges. Best value long-weekend escape we have booked.',
+  },
+  {
+    id: 'rev-4',
+    author: 'Sibusiso K.',
+    city: 'Pretoria East',
+    destinationSlug: 'dinokeng',
+    destinationName: 'Dinokeng Bush Escape',
+    rating: 5,
+    tripType: 'Anniversary reset · 3 nights',
+    dateLabel: 'November 2026',
+    quote:
+      'Transparent written quote first, fast WhatsApp support, and an unforgettable bushveld lodge only a short drive out of Gauteng.',
+  },
+];
+
 export const DESTINATIONS: Destination[] = [
   {
     slug: 'cape-town',
@@ -55,6 +256,25 @@ export const DESTINATIONS: Destination[] = [
     price: 8490,
     tag: 'Signature city & coast',
     category: 'Coast & beaches',
+    experienceGroup: 'Coastal retreats',
+    travelStyles: ['Romantic Getaways', 'Group Getaways'],
+    propertyType: 'Boutique Atlantic Seaboard Suites',
+    facilities: [
+      'High-speed Wi-Fi',
+      'Breakfast included option',
+      'Pool & sun terrace',
+      'Air-conditioning',
+      'Return JHB transport',
+    ],
+    rating: 4.9,
+    reviewCount: 48,
+    promoTag: 'Most requested coastal stay',
+    availableDepartures: [
+      { date: '2027-01-14', spotsLeft: 6, status: 'Open' },
+      { date: '2027-01-28', spotsLeft: 3, status: 'Limited' },
+      { date: '2027-02-11', spotsLeft: 8, status: 'Open' },
+      { date: '2027-02-25', spotsLeft: 2, status: 'Limited' },
+    ],
     kicker: 'Between mountain and ocean',
     subtitle: 'Table Mountain mornings, Atlantic Seaboard sunsets and Chapman’s Peak drives.',
     description:
@@ -86,6 +306,26 @@ export const DESTINATIONS: Destination[] = [
     price: 9990,
     tag: 'Bucket-list',
     category: 'Coast & beaches',
+    experienceGroup: 'Coastal retreats',
+    travelStyles: ['Romantic Getaways', 'Family Holidays'],
+    propertyType: 'Waterfront Lagoon Lodge',
+    facilities: [
+      'Lagoon-view deck',
+      'Complimentary Wi-Fi',
+      'Heated plunge pool',
+      'Private en-suite baths',
+      'Return JHB transport',
+    ],
+    rating: 4.9,
+    reviewCount: 62,
+    promoTag: 'Early-bird R650 pp off',
+    promoSavings: 650,
+    availableDepartures: [
+      { date: '2027-01-15', spotsLeft: 4, status: 'Limited' },
+      { date: '2027-02-05', spotsLeft: 8, status: 'Open' },
+      { date: '2027-02-19', spotsLeft: 6, status: 'Open' },
+      { date: '2027-03-05', spotsLeft: 1, status: 'Waitlist' },
+    ],
     kicker: 'A little more wonder',
     subtitle: 'Ocean blues, forest greens and the laid-back charm of the Garden Route.',
     description:
@@ -117,6 +357,25 @@ export const DESTINATIONS: Destination[] = [
     price: 5290,
     tag: 'Scenic bestseller',
     category: 'Mountains & nature',
+    experienceGroup: 'Nature retreats',
+    travelStyles: ['Family Holidays', 'Group Getaways'],
+    propertyType: 'Escarpment Timber Chalets',
+    facilities: [
+      'Fireplace lounge',
+      'Mountain-view patio',
+      'Free Wi-Fi',
+      'Braai & outdoor deck',
+      'Return JHB transport',
+    ],
+    rating: 4.8,
+    reviewCount: 74,
+    promoTag: 'Group 4+ perk included',
+    availableDepartures: [
+      { date: '2026-12-18', spotsLeft: 4, status: 'Limited' },
+      { date: '2027-01-09', spotsLeft: 10, status: 'Open' },
+      { date: '2027-01-23', spotsLeft: 8, status: 'Open' },
+      { date: '2027-02-06', spotsLeft: 6, status: 'Open' },
+    ],
     kicker: 'Chase the view',
     subtitle: 'Waterfalls, winding mountain passes and dramatic canyon landscapes.',
     description:
@@ -148,6 +407,24 @@ export const DESTINATIONS: Destination[] = [
     price: 5990,
     tag: 'Nature lovers',
     category: 'Mountains & nature',
+    experienceGroup: 'Nature retreats',
+    travelStyles: ['Family Holidays', 'Romantic Getaways'],
+    propertyType: 'Alpine Country Cottages',
+    facilities: [
+      'Interleading family rooms',
+      'Swimming pool',
+      'Wood-burning hearth',
+      'Free Wi-Fi',
+      'Return JHB transport',
+    ],
+    rating: 4.9,
+    reviewCount: 51,
+    availableDepartures: [
+      { date: '2026-12-19', spotsLeft: 2, status: 'Limited' },
+      { date: '2027-01-16', spotsLeft: 8, status: 'Open' },
+      { date: '2027-02-12', spotsLeft: 5, status: 'Open' },
+      { date: '2027-02-26', spotsLeft: 9, status: 'Open' },
+    ],
     kicker: 'Room to breathe',
     subtitle: 'Big basalt amphitheatre views, peaceful valleys and slow alpine mornings.',
     description:
@@ -179,6 +456,25 @@ export const DESTINATIONS: Destination[] = [
     price: 3790,
     tag: 'Close to home',
     category: 'Bush & wildlife',
+    experienceGroup: 'Bush & safari',
+    travelStyles: ['Luxury & Safari', 'Romantic Getaways'],
+    propertyType: 'Private Bushveld Tented Lodge',
+    facilities: [
+      'Boma & firepit deck',
+      'Plunge pool',
+      'Game-drive ready',
+      'Air-conditioning',
+      'Return JHB transport',
+    ],
+    rating: 4.8,
+    reviewCount: 67,
+    promoTag: 'Weekend best value',
+    availableDepartures: [
+      { date: '2026-12-20', spotsLeft: 3, status: 'Limited' },
+      { date: '2027-01-08', spotsLeft: 8, status: 'Open' },
+      { date: '2027-01-22', spotsLeft: 6, status: 'Open' },
+      { date: '2027-02-05', spotsLeft: 8, status: 'Open' },
+    ],
     kicker: 'The bush is closer than you think',
     subtitle: 'Swap the city skyline for acacia trees, lantern-lit decks and quiet mornings.',
     description:
@@ -210,6 +506,23 @@ export const DESTINATIONS: Destination[] = [
     price: 4590,
     tag: 'Art & mountains',
     category: 'Mountains & nature',
+    experienceGroup: 'Nature retreats',
+    travelStyles: ['Romantic Getaways', 'Group Getaways'],
+    propertyType: 'Sandstone Village Guesthouse',
+    facilities: [
+      'Walkable village access',
+      'Fireplace lounge',
+      'Garden courtyard',
+      'Free Wi-Fi',
+      'Return JHB transport',
+    ],
+    rating: 4.8,
+    reviewCount: 43,
+    availableDepartures: [
+      { date: '2027-01-10', spotsLeft: 6, status: 'Open' },
+      { date: '2027-01-24', spotsLeft: 4, status: 'Limited' },
+      { date: '2027-02-07', spotsLeft: 8, status: 'Open' },
+    ],
     kicker: 'Small town, big feeling',
     subtitle: 'Crisp mountain air, sandstone galleries and slow mornings in the Maluti foothills.',
     description:
@@ -241,6 +554,23 @@ export const DESTINATIONS: Destination[] = [
     price: 8990,
     tag: 'Ocean escape',
     category: 'Coast & beaches',
+    experienceGroup: 'Coastal retreats',
+    travelStyles: ['Group Getaways', 'Family Holidays'],
+    propertyType: 'Beachfront Surf-View Villas',
+    facilities: [
+      'Direct beach walkway',
+      'Ocean-facing balcony',
+      'Outdoor braai terrace',
+      'Free Wi-Fi',
+      'Return JHB transport',
+    ],
+    rating: 4.8,
+    reviewCount: 39,
+    availableDepartures: [
+      { date: '2027-01-17', spotsLeft: 8, status: 'Open' },
+      { date: '2027-02-01', spotsLeft: 6, status: 'Open' },
+      { date: '2027-02-20', spotsLeft: 3, status: 'Limited' },
+    ],
     kicker: 'Five nights by the ocean',
     subtitle: 'Salty dawn air, clean rolling swells and long beach walks with nowhere to rush.',
     description:
@@ -272,6 +602,23 @@ export const DESTINATIONS: Destination[] = [
     price: 3990,
     tag: 'Couples favourite',
     category: 'Lakeside & leisure',
+    experienceGroup: 'Romantic escapes',
+    travelStyles: ['Romantic Getaways', 'Group Getaways'],
+    propertyType: 'Lakeside Boutique Suites',
+    facilities: [
+      'Dam-view infinity pool',
+      'Private sunset patio',
+      'Air-conditioning',
+      'Free Wi-Fi',
+      'Return JHB transport',
+    ],
+    rating: 4.7,
+    reviewCount: 55,
+    availableDepartures: [
+      { date: '2026-12-26', spotsLeft: 4, status: 'Limited' },
+      { date: '2027-01-15', spotsLeft: 8, status: 'Open' },
+      { date: '2027-01-29', spotsLeft: 10, status: 'Open' },
+    ],
     kicker: 'Closer to the good life',
     subtitle: 'Dam reflections, Magaliesberg ridges and three nights to do as little as you please.',
     description:
@@ -302,6 +649,23 @@ export const DESTINATIONS: Destination[] = [
     price: 4290,
     tag: 'Relax & recharge',
     category: 'Spa & relaxation',
+    experienceGroup: 'Romantic escapes',
+    travelStyles: ['Romantic Getaways', 'Luxury & Safari'],
+    propertyType: 'Waterberg Spa & Bush Resort',
+    facilities: [
+      'Mineral spa access',
+      'Private plunge pool',
+      'Bushveld dining terrace',
+      'Air-conditioning',
+      'Return JHB transport',
+    ],
+    rating: 4.8,
+    reviewCount: 46,
+    availableDepartures: [
+      { date: '2027-01-11', spotsLeft: 6, status: 'Open' },
+      { date: '2027-01-25', spotsLeft: 5, status: 'Open' },
+      { date: '2027-02-14', spotsLeft: 2, status: 'Limited' },
+    ],
     kicker: 'Your out-of-office moment',
     subtitle: 'Warm Waterberg days, bushveld stillness and zero alarm clocks.',
     description:
@@ -332,6 +696,22 @@ export const DESTINATIONS: Destination[] = [
     price: 8990,
     tag: 'Something different',
     category: 'Wild landscapes',
+    experienceGroup: 'Bush & safari',
+    travelStyles: ['Luxury & Safari', 'Group Getaways'],
+    propertyType: 'Kalahari Gorge Desert Camp',
+    facilities: [
+      'Stargazing deck',
+      'Canyon pool',
+      'Air-conditioning',
+      'Guided park access',
+      'Return JHB transport',
+    ],
+    rating: 4.9,
+    reviewCount: 29,
+    availableDepartures: [
+      { date: '2027-02-08', spotsLeft: 6, status: 'Open' },
+      { date: '2027-03-01', spotsLeft: 4, status: 'Limited' },
+    ],
     kicker: 'The wild side of wonder',
     subtitle: 'Wide-open Kalahari fringes, sculpted granite gorges and thundering river falls.',
     description:
@@ -378,7 +758,7 @@ export const FAQS: FaqItem[] = [
     topic: 'Booking',
     question: 'Are these packages available to book instantly today?',
     answer:
-      'This platform showcases curated getaway concepts and builds tailored enquiry briefs rather than holding live instant inventory. Submit your dates and group size via the Enquiry Studio and we confirm real-time availability and terms before you commit.',
+      'This platform showcases curated getaway concepts, open departure windows, and structured booking briefs. Submit your dates and group size via the Enquiry & Booking Studio so we confirm real-time property allocation before processing your deposit.',
   },
   {
     topic: 'Pricing',
@@ -396,19 +776,19 @@ export const FAQS: FaqItem[] = [
     topic: 'Transport',
     question: 'Can you accommodate larger friend or corporate groups?',
     answer:
-      'Absolutely. Specify your total headcount (up to 80 travellers) in the Enquiry Studio along with your preferred destination and dates. We prepare custom multi-room and vehicle-capacity quotes for larger groups.',
+      'Absolutely. Specify your total headcount (up to 40+ travellers) in the Enquiry Studio along with your preferred destination and dates. We prepare custom multi-room and vehicle-capacity quotes for larger groups.',
   },
   {
     topic: 'Pricing',
     question: 'How do deposits and cancellations work?',
     answer:
-      'Deposit schedules, balance due dates, and supplier cancellation or refund terms are detailed clearly on your final written quotation before any payment is requested. No payments are collected directly on this website.',
+      'Once your written quotation is issued, you can confirm with a 30% booking deposit (or pay in full) via supported South African payment methods. Balance due dates and supplier cancellation terms are detailed on your quotation.',
   },
   {
     topic: 'Booking',
     question: 'What will the accommodation look like?',
     answer:
-      'Imagery on Veya Escapes illustrates each destination’s atmosphere and setting. Your exact lodge, boutique stay, room category and property photos are confirmed during the written quotation step.',
+      'Each destination page lists verified property types and included facilities. Your exact lodge, boutique stay, room category and property photos are confirmed during the written quotation step.',
   },
 ];
 

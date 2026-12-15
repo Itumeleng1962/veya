@@ -9,7 +9,12 @@ import {
   Minus,
   Plus,
 } from 'lucide-react';
-import { DESTINATIONS, formatRands, type Destination } from '../data/destinations';
+import {
+  CUSTOMER_REVIEWS,
+  DESTINATIONS,
+  formatRands,
+  type Destination,
+} from '../data/destinations';
 import { DestinationMedia } from '../components/DestinationMedia';
 import { RealRouteMap } from '../components/RealRouteMap';
 import { useAuth } from '../context/AuthContext';
@@ -109,7 +114,9 @@ export function DestinationDetailPage({
               <span aria-hidden="true">·</span>
               <span>{destination.nights} nights</span>
               <span aria-hidden="true">·</span>
-              <span>Free return transport from Johannesburg</span>
+              <span>{destination.propertyType}</span>
+              <span aria-hidden="true">·</span>
+              <span>★ {destination.rating.toFixed(1)} ({destination.reviewCount} reviews)</span>
             </div>
             <h1 className="mt-3 font-display text-[clamp(2.4rem,5vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-white drop-shadow-[0_2px_12px_rgba(10,27,3,0.75)]">
               {destination.name}
@@ -136,6 +143,77 @@ export function DestinationDetailPage({
               <p className="mt-4 text-base leading-relaxed text-[#E1FAD6]/85">
                 {destination.description}
               </p>
+            </div>
+
+            <div className="border-t border-[#E1FAD6]/15 pt-8">
+              <h3 className="font-display text-xl font-semibold text-white">
+                Accommodation &amp; included facilities
+              </h3>
+              <p className="mt-1.5 text-xs text-[#B6CEA9]">
+                Featured stay style: <strong className="text-white">{destination.propertyType}</strong>
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {destination.facilities.map((facility) => (
+                  <span
+                    key={facility}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#E1FAD6]/20 bg-[#13260B] px-3 py-1.5 text-xs font-medium text-[#E1FAD6]"
+                  >
+                    <Check className="h-3.5 w-3.5 text-[#C4E057]" aria-hidden="true" />
+                    <span>{facility}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="border-t border-[#E1FAD6]/15 pt-8">
+              <h3 className="font-display text-xl font-semibold text-white">
+                Departure availability calendar
+              </h3>
+              <p className="mt-1.5 text-xs text-[#B6CEA9]">
+                Select an upcoming Johannesburg departure window to prefill your booking
+                estimate:
+              </p>
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {destination.availableDepartures.map((slot) => {
+                  const selected = preferredDate === slot.date;
+                  return (
+                    <button
+                      key={slot.date}
+                      type="button"
+                      onClick={() => setPreferredDate(slot.date)}
+                      className={`flex items-center justify-between rounded-xl border p-3.5 text-left transition-colors ${
+                        selected
+                          ? 'border-[#C4E057] bg-[#C4E057] text-[#0A1B03]'
+                          : 'border-[#E1FAD6]/15 bg-[#13260B] text-white hover:border-[#C4E057]'
+                      }`}
+                    >
+                      <div>
+                        <p className="font-mono-tabular text-xs font-bold">{slot.date}</p>
+                        <p
+                          className={`mt-0.5 text-[11px] ${
+                            selected ? 'text-[#0A1B03]/80' : 'text-[#B6CEA9]'
+                          }`}
+                        >
+                          {slot.spotsLeft} seats left · {destination.nights} nights
+                        </p>
+                      </div>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 font-mono-tabular text-[10px] font-bold ${
+                          selected
+                            ? 'bg-[#0A1B03] text-[#C4E057]'
+                            : slot.status === 'Open'
+                              ? 'bg-[#E1FAD6] text-[#0A1B03]'
+                              : slot.status === 'Limited'
+                                ? 'bg-[#C4E057] text-[#0A1B03]'
+                                : 'border border-[#E1FAD6]/25 text-[#B6CEA9]'
+                        }`}
+                      >
+                        {slot.status}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="border-t border-[#E1FAD6]/15 pt-8">
@@ -275,22 +353,30 @@ export function DestinationDetailPage({
                 </div>
               </div>
 
-              <div className="mt-6 flex items-baseline justify-between border-t border-[#E1FAD6]/15 pt-5">
-                <span className="text-xs font-medium text-[#B6CEA9]">
-                  Estimated group total
-                </span>
-                <motion.span
-                  key={travellers}
-                  initial={{ opacity: 0.6, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.18 }}
-                  className="font-mono-tabular text-2xl font-medium text-white"
-                >
-                  {formatRands(destination.price * travellers)}
-                </motion.span>
+              <div className="mt-6 space-y-2 border-t border-[#E1FAD6]/15 pt-5">
+                <div className="flex items-baseline justify-between">
+                  <span className="text-xs font-medium text-[#B6CEA9]">
+                    Estimated group total
+                  </span>
+                  <motion.span
+                    key={travellers}
+                    initial={{ opacity: 0.6, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.18 }}
+                    className="font-mono-tabular text-2xl font-medium text-white"
+                  >
+                    {formatRands(destination.price * travellers)}
+                  </motion.span>
+                </div>
+                <div className="flex items-baseline justify-between text-xs">
+                  <span className="text-[#B6CEA9]">30% booking deposit option</span>
+                  <span className="font-mono-tabular font-semibold text-[#C4E057]">
+                    {formatRands(Math.round(destination.price * travellers * 0.3))}
+                  </span>
+                </div>
               </div>
 
-              <p className="mt-2 text-xs text-[#B6CEA9]">
+              <p className="mt-3 text-xs text-[#B6CEA9]">
                 Includes {destination.nights} nights accommodation + free return
                 transport from Johannesburg.
               </p>
@@ -309,9 +395,28 @@ export function DestinationDetailPage({
                 }
                 className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#C4E057] px-5 py-3 text-sm font-bold text-[#0A1B03] transition-colors hover:bg-[#D2EB70]"
               >
-                <span>Enquire About This Getaway</span>
+                <span>Enquire or Reserve Deposit</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </motion.button>
+
+              {(() => {
+                const matchingReview =
+                  CUSTOMER_REVIEWS.find((r) => r.destinationSlug === destination.slug) ??
+                  CUSTOMER_REVIEWS[0];
+                return (
+                  <div className="mt-5 rounded-xl border border-[#E1FAD6]/15 bg-[#0A1B03] p-4">
+                    <p className="font-mono-tabular text-[10px] font-semibold text-[#C4E057]">
+                      VERIFIED TRAVELLER REVIEW · ★ {matchingReview.rating}.0
+                    </p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#E1FAD6]/90">
+                      “{matchingReview.quote}”
+                    </p>
+                    <p className="mt-1.5 text-[11px] font-semibold text-[#B6CEA9]">
+                      — {matchingReview.author} ({matchingReview.city})
+                    </p>
+                  </div>
+                );
+              })()}
             </div>
           </aside>
         </div>
